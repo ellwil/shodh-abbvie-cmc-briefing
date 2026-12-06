@@ -210,6 +210,14 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .bio-split .crowd-validation th:first-child{width:30%}
 .bio-split .crowd-validation th:nth-child(2){width:38%}
 
+.case-context p{font-size:inherit}
+.case-facts{display:grid;gap:5px;margin:8px 0 0;font-size:13px;line-height:1.36}
+.case-facts div{display:grid;grid-template-columns:98px 1fr;column-gap:8px}
+.case-facts dt{font-weight:700;color:var(--ink)}
+.case-facts dd{margin:0}
+.case-context a{display:inline-block;margin-top:6px;font-size:12px}
+@media(max-width:420px){.case-facts div{grid-template-columns:1fr;row-gap:2px}}
+
 .purity-plot{height:82px;margin:0 11px 2px;position:relative;background:linear-gradient(#a9c2ba,#a9c2ba) center 38px/100% 1px no-repeat}
 .guide{position:absolute;left:var(--left);top:15px;height:47px;width:1px;border-left:1px dashed #6d9089}
 .guide em{position:absolute;bottom:0;left:7px;color:#536c68;font-size:11px;white-space:nowrap;font-style:normal}
@@ -337,7 +345,12 @@ const slides = [
   {
     id:'case-a',nav:'Case A · IgG4 and DAR 8 viscosity',type:'case',tag:'WORKFLOW CASE STUDY 01 · LUCAN-CROWD + ADC',
     title:'Rescuing a >100 cP IgG4 / ADC program',sub:'High-concentration formulation and buffer selection',
-    scenario:'An IgG4 / DAR 8 candidate gels above 150 mg/mL, stalling UF/DF pumps and 27G delivery.',
+    scenario:'Cetuximab IgG4P: 205.6 cP at 150 mg/mL in 20 mM Na-acetate, pH 5.5, at 25 °C.',
+    facts:[
+      ['Hardware','RheoSense VROC Initium viscometer with B05 chip (published viscosity benchmark).'],
+      ['Blind protocol','Scored held-out clinical mAbs zero-shot, with no per-molecule viscosity calibration.']
+    ],
+    source:['Lai et al. (2021), Table 1 and Methods','https://doi.org/10.1080/19420862.2021.1991256'],
     modes:[
       ['Reconstruct','Rebuilt full-length Fab, hinge, Fc and payload electrostatics. Virtual surface sensors flagged buried neutral Fv histidines (pKₐ 3.0–3.5).'],
       ['Predict','Flagged the 150 mg/mL viscosity jump and the MMAE DAR 8 network (+40% spike). Separate blind clinical panels reached 0.86–0.92 AUC.'],
@@ -352,7 +365,11 @@ const slides = [
   {
     id:'case-b',nav:'Case B · 1,000 L purification and filtration',type:'case',tag:'WORKFLOW CASE STUDY 02 · LUCAN-BIO',
     title:'Two-run polishing and virus filtration scale-up',sub:'IgG1 polishing and 20 nm virus filtration for a 1,000 L clinical batch',
-    scenario:'Scale from 1 mL columns and 3.4 cm² microfilters. Feed contains 10 g/L mAb and 1.8% HMW aggregates.',
+    scenario:'Cytiva HiTrap 1 mL → HiScale Capto S + Millipore Viresolve Pro Micro 40 → Magnus 2.1.',
+    facts:[
+      ['Feed','IgG1 mAb at 10 g/L with 1.8% HMW aggregates in the scale-up scenario.'],
+      ['Blind protocol','Calibrate on 2 × 1 mL UNICORN runs → lock predictions → predict the larger HiScale CEX trace and fraction cuts blind.']
+    ],
     modes:[
       ['Reconstruct','Use 2 × 1 mL UNICORN runs and skid CAD to resolve 40+ virtual bed and skid hold-up channels.'],
       ['Predict','Forecast steep-gradient CEX retention within 2.6% error and Viresolve V₇₅ within <10% (6.7%–9.8%).'],
@@ -368,6 +385,11 @@ const slides = [
     id:'case-c',nav:'Case C · commercial freeze-drying',type:'case',tag:'APPENDIX CASE C / LUCAN-BIO',
     title:'Shorter commercial ADC freeze-drying cycles',sub:'6R-vial benchmark for ADC and biologic lyophilization',
     scenario:'Commercial 6R-vial cycles span about 53–96 hours to manage cake collapse and vial-to-vial temperature differences.',
+    facts:[
+      ['Freezing rig','6R glass vial with in-vial thermocouple. The 24-vial shelf is modeled.'],
+      ['Sample','2 mL water for the freezing benchmark.'],
+      ['Comparison','Evaluate modeled freeze-end timing against the measured thermocouple trace.']
+    ],
     modes:[
       ['Reconstruct','Turn two thermocouples into a 3D, 24-vial shelf map of the ice front, mid-plug and warmer vial base.'],
       ['Predict','Cut freezing error by 56%. Freeze-end timing error was +61 s versus +621 s for 0D LyoPRONTO. Drying accuracy was 0.72 K.'],
@@ -723,19 +745,22 @@ function filtrationPlots() {
 const scientificFigures={adc:adcPlot,lyo:filtrationPlots};
 
 function caseViscosityCurve() {
+  const baseline=205.6;
+  const rescue=baseline*.44;
   return xyChart({
-    title:'Viscosity response',origin:'Schematic projection',
-    description:'Schematic case with 56 percent lower viscosity at 150 mg/mL. The projected viscosity remains above the example 20 cP delivery threshold.',
-    xDomain:[25,170],yDomain:[0,130],xTicks:[25,50,100,125,150,165],yTicks:[0,20,60,100],
+    title:'Viscosity response',origin:'Published anchor and modeled projection',
+    description:'Cetuximab IgG4P averaged 205.6 cP at 150 mg/mL. The illustrative 56 percent rescue would lower viscosity to 90.5 cP, above the 20 cP delivery reference.',
+    xDomain:[25,170],yDomain:[0,265],xTicks:[25,50,100,125,150,165],yTicks:[0,50,100,150,200,250],
     xLabel:'Antibody concentration (mg/mL)',yLabel:'Viscosity (cP)',height:191,
-    bands:viscosityBands(130),guides:[{value:20,label:'20 cP'}],
-    arrows:[{x:150,from:105,to:46.2,double:true}],
-    labels:[{x:146,y:72,text:'−56% at 150 mg/mL',anchor:'end'}],
+    bands:viscosityBands(265).map(b=>b.low===0?{...b,label:''}:b),guides:[{value:20,label:'20 cP'}],
+    arrows:[{x:150,from:baseline,to:rescue,double:true}],
+    labels:[{x:146,y:146,text:'−56% projected at 150 mg/mL',anchor:'end'}],
     data:[
-      {label:'Baseline buffer',color:chartColors.red,markers:false,smooth:true,points:[[25,3],[50,6],[100,22],[125,49],[150,105],[165,126]]},
-      {label:'+150 mM L-arginine',color:chartColors.teal,markers:false,smooth:true,points:[[25,4],[50,8],[100,17],[125,27],[150,46.2],[165,51]]}
+      {label:'Baseline (schematic)',color:chartColors.red,markers:false,smooth:true,points:[[25,6],[50,12],[100,43],[125,96],[150,baseline],[165,247]]},
+      {label:'+150 mM L-arginine (projected)',color:chartColors.teal,markers:false,smooth:true,points:[[25,8],[50,16],[100,33],[125,53],[150,rescue],[165,100]]},
+      {label:'Published 150 mg/mL measurement',color:chartColors.red,open:true,connected:false,points:[[150,baseline]],unit:' cP'}
     ],
-    caption:'At 150 mg/mL, the projected rescue remains above the 20 cP reference.'
+    caption:'At 150 mg/mL, the modeled reduction is 205.6 to 90.5 cP. The published measurement anchors the schematic.'
   });
 }
 function caseElutionCurve() {
@@ -800,7 +825,11 @@ function product(s) {
 function caseStudy(s) {
   return `<article class="slide case" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="case-layout">
-      <section class="modes"><p class="scenario"><strong>Scenario</strong> · ${e(s.scenario)}</p>
+      <section class="modes">
+        <div class="scenario case-context"><p><strong>Scenario</strong> · ${e(s.scenario)}</p>
+          <dl class="case-facts">${s.facts.map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+          ${s.source?`<a href="${e(s.source[1])}">${e(s.source[0])}</a>`:''}
+        </div>
         <ol class="mode-list">${s.modes.map(([label,summary],i)=>`<li class="mode"><span class="num">${String(i+1).padStart(2,'0')}</span><div><strong>${e(label)}</strong><p>${e(summary)}</p></div></li>`).join('')}</ol>
         <p class="impact"><strong>Impact</strong> · ${e(s.impact)}</p></section>
       <section class="engineering"><h3>${e(s.right)}</h3>${casePlots[s.plot]()}
