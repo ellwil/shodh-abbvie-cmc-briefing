@@ -452,6 +452,12 @@ body{display:grid;justify-items:center;align-items:center;min-height:100vh;min-h
 .methodology-terms dd{margin:5px 0 0;color:var(--ink);font:15px/1.4 Arial,sans-serif}
 .methodology-slide .evidence-tiers th:first-child{width:34%}
 .methodology-slide .evidence-tiers td,.methodology-slide .evidence-tiers th{padding:11px 9px}
+.spatial-reconstruction .table-wrap{margin-top:16px}
+.spatial-reconstruction table th:first-child{width:26%}
+.spatial-reconstruction table th:nth-child(2){width:8%;text-align:center}
+.spatial-reconstruction table tbody td:nth-child(2){text-align:center;color:var(--teal);font-size:20px;font-weight:750}
+.spatial-reconstruction table :is(th,td){padding:12px 11px;font-size:15px;line-height:1.35}
+.spatial-reconstruction table tbody tr:last-child :is(th,td){background:var(--wash);font-weight:750}
 </style>
 </head>
 <body>
@@ -497,10 +503,10 @@ const slides = [
     header:['Unit operation','LUCAN-Bio benchmark','Evidence'],
     rows:[
       ['Resin screen','Spearman ρ: +0.62 HAC · +0.59 SMAC · +0.58 HIC','Blind 80-mAb holdout (GDPa1)'],
-      ['CEX scale-up','Within 2.6% retention time','Blind gradient holdout (ETH)'],
+      ['CEX scale-up','97.4% retention-time agreement','Blind gradient holdout (ETH)'],
       ['Overloaded prep','99.4% purity · 99.4% recovery','118× scale-up & Katti holdout'],
-      ['Virus filtration','6.7–9.8% Viresolve · 0.7% Planova','Blind experimental holdouts'],
-      ['6R freeze & lyo','−56% freezing error · 32.5 h vs. 52.9 h','Published 6R & 113-vial data'],
+      ['Virus filtration','90.2–93.3% Viresolve · 99.3% Planova agreement','Blind experimental holdouts'],
+      ['6R freeze & lyo','1.9 K vs. 4.3 K freezing RMSE (LyoPRONTO; 2.3× ratio) · 32.5 h vs. 52.9 h drying','Published 6R & 113-vial data'],
       ['3D skid CFD','0.1–1.9% deviation · 0.03% RTD','Sealed 3D OpenFOAM comparison']
     ]},
   {id:'crowd',nav:'Crowd · overview',type:'crowdUses',tag:'QUESTION 02 · PRODUCT 02 · LUCAN-CROWD',
@@ -574,7 +580,10 @@ const slides = [
     title:'Cross-Modality Breadth in Peptide Purification and Oral Delivery',sub:'',
     impact:[['84.7 vs. 85.0 min','Blind prediction vs. observed erosion · 50 mL'],['118×','Preparative HPLC scale-up'],['−10% to −43%','Acetonitrile across separate benchmarks']]},
   {id:'methodology',nav:'Methodology & evidence tiers',type:'methodology',tag:'APPENDIX A4',
-    title:'Methodology & Evidence Tiers',sub:''}
+    title:'Methodology & Evidence Tiers',sub:''},
+  {id:'spatial-reconstruction',nav:'Virtual spatial reconstruction',type:'spatialReconstruction',tag:'APPENDIX A5',
+    title:'Virtual Spatial Reconstruction (4 Physical Sensors → 42 Internal State Channels)',
+    sub:'Physical instruments sample mixed bulk liquid at accessible points. Differentiable physics reconstructs 42 internal states that routine probes do not directly measure.'}
 ];
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -588,13 +597,14 @@ const prospectiveResults = {
   adc: {study:'BSL-1 surrogate · DAR 0–8|Phenyl HP HIC + m-VROC',dar4:11.30,measuredDar4:11.06,rescue:40,measuredRescue:38,hicError:2.8}
 };
 const fixed = (n,digits) => n.toFixed(digits);
+const agreement = percentDeviation => (100-percentDeviation).toFixed(1);
 const {capto,filter,formulation,ufdf,adc}=prospectiveResults;
 const resultRows = {
   capto:[capto.study,`${capto.purity}% purity · ${capto.recovery}% recovery`,`${capto.measuredPurity} ± ${capto.puritySd}% purity (${capto.hmw}% HMW) · ${capto.measuredRecovery}% recovery`,'−0.1 pp purity · 1.4 pp recovery shortfall · 4.3% UV trace'],
-  filter:[filter.study,`V₇₅ = ${filter.v75} L/m²`,`V₇₅ = ${filter.measuredV75} ± ${filter.v75Sd} L/m² · 0 stalls`,`${filter.capacityError}% capacity error`],
+  filter:[filter.study,`V₇₅ = ${filter.v75} L/m²`,`V₇₅ = ${filter.measuredV75} ± ${filter.v75Sd} L/m² · 0 stalls`,`${agreement(filter.capacityError)}% capacity agreement`],
   formulation:[formulation.study,`${formulation.viscosity} cP with +150 mM L-Arg`,`${formulation.measured} ± ${formulation.sd} cP · ${formulation.hmw}% HMW · ${formulation.rescues} <20 cP`,`+1.2 cP · −${formulation.reduction}% vs. ${formulation.baseline} cP baseline`],
-  ufdf:[ufdf.study,`pH ${fixed(ufdf.ph,2)} · ${ufdf.flux} LMH end flux`,`pH ${ufdf.measuredPh} ± ${ufdf.phSd} · ${ufdf.measuredFlux} LMH (unadjusted pH ${ufdf.unadjusted})`,`+0.06 pH · ${ufdf.fluxError}% flux error`],
-  adc:[adc.study,`DAR 4 at ${fixed(adc.dar4,2)} min · −${adc.rescue}% UF/DF viscosity`,`DAR 4 at ${adc.measuredDar4} min · DAR 0–8 resolved · −${adc.measuredRescue}% viscosity with L-Arg`,`0.24 min at DAR 4 · ${adc.hicError}% panel HIC error`]
+  ufdf:[ufdf.study,`pH ${fixed(ufdf.ph,2)} · ${ufdf.flux} LMH end flux`,`pH ${ufdf.measuredPh} ± ${ufdf.phSd} · ${ufdf.measuredFlux} LMH (unadjusted pH ${ufdf.unadjusted})`,`${agreement(ufdf.fluxError)}% flux agreement · +0.06 pH`],
+  adc:[adc.study,`DAR 4 at ${fixed(adc.dar4,2)} min · −${adc.rescue}% UF/DF viscosity`,`DAR 4 at ${adc.measuredDar4} min · DAR 0–8 resolved · −${adc.measuredRescue}% viscosity with L-Arg`,`${agreement(adc.hicError)}% HIC panel agreement · 0.24 min at DAR 4`]
 };
 function resultsTable(keys, compact=false) {
   const headings=compact?['Study','Locked prediction','Measured result','Deviation']:['Study & instrument','Locked prediction','Measured instrument result (± SD where available)','Deviation'];
@@ -1261,7 +1271,7 @@ function closing(s) {
 function methodology(s) {
   const terms=[
     ['± SD','Mean ± one sample standard deviation across replicate measurements of the same condition, where supplied. Record replicate count and whether they were technical replicates or independent runs.'],
-    ['Trace NRMSE','Align predicted and measured samples on a shared volume, time, or throughput grid. Compute RMSE as the square root of the mean squared pointwise residual. Report NRMSE as 100 × RMSE divided by the declared normalizer, such as measured peak-to-peak span. Record the comparison window, alignment rule, and denominator.'],
+    ['Trace NRMSE','Align predicted and measured samples on a shared volume, time, or throughput grid. Compute RMSE as the square root of the mean squared pointwise residual. Report NRMSE as 100 × RMSE divided by the declared normalizer, such as measured peak-to-peak span. Record the comparison window, alignment rule, and denominator. Shown as agreement, the score is 100% minus the reported percentage deviation.'],
     ['SHA-256 custody','Freeze and timestamp the prediction files, configuration, and metric definitions before unblinding. Record their SHA-256 digests in a manifest, retain the original instrument exports, and verify digests before scoring.']
   ];
   const evidence=[
@@ -1283,7 +1293,19 @@ function methodology(s) {
     </div>
   </article>`;
 }
-const views = {methodology,cover,shift,workflow,studio,crowdUses,crowdValidation,bioPurification,bioFiltration,adcCard,peptideAppendix,prospective,deployment,closing,case:caseStudy};
+function spatialReconstruction(s) {
+  const rows=[
+    ['Column mobile-phase waves|3P axial bed','10','Main monomer, HMW aggregate, acidic variant, basic variant, and local ionic strength at mid-bed (z = 0.5 L) and the column outlet (Plane B2). Five channels per location.'],
+    ['Resin-pore and bound states|3P R32 bead shells','13','Outer-pore and deep-core concentrations (cₚ,ᵢ) for four species (8). Resin-bound loading (qᵢ) for four species (4). Available unshielded SMA binding capacity (q̄ₐᵥₐᵢₗ) (1).'],
+    ['3D skid holdup and valve-cut plane|3F CAD hydraulics','9','Column-inlet salt and load at Plane B1 (2). Post-column dead-volume dispersion and residence-time tailing (2). Fraction-tube entry concentrations for four species (4). Cumulative pool purity at the current time (1).'],
+    ['Virus filter and UF/DF membrane|Pod #4 VF + TFF','10','Effective TMP, clean membrane resistance R₀, pore-blocking resistance Rblock(v), cake-fouling resistance Rcake(v), flux ratio J/J₀, pore Péclet number, volumetric load v, remaining V₇₅ margin, wall osmotic pressure Π(c), and retentate Donnan pH(c).'],
+    ['Total reconstructed state vector','42','Four physical sensor channels. Reconstruction in <60 s using two 1 mL UNICORN runs, one micro-filter trace, and skid CAD.']
+  ];
+  return `<article class="slide crowd-split spatial-reconstruction" aria-labelledby="slide-title">${slideHeading(s)}
+    ${table(['Subsystem','Channels','Reconstructed internal states'],rows)}
+  </article>`;
+}
+const views = {spatialReconstruction,methodology,cover,shift,workflow,studio,crowdUses,crowdValidation,bioPurification,bioFiltration,adcCard,peptideAppendix,prospective,deployment,closing,case:caseStudy};
 const deck = document.querySelector('#deck');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
