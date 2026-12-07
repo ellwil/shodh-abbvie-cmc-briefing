@@ -347,7 +347,7 @@ const slides = [
     ]},
   {id:'adc',nav:'ADC · high-DAR conjugates',type:'adcCard',tag:'QUESTION 03 · PRODUCT 03 · LUCAN-ADC',
     title:'De-Risk DAR 8 Linker Clumping & HIC Cuts Before Containment Runs',sub:'',
-    wetLab:[['Surrogate DAR 0–8','HIC accuracy and DAR 8 response to L-arginine','Surrogate HIC + DAR 8 excipient comparison']],
+    wetLab:[['Shodh Surrogate Wet-Lab','DAR 0–8 HIC accuracy and DAR 8 viscosity with L-arginine','BSL-1 hydrophobic mimic']],
     impact:[['+40% vs. +5%','MMAE vs. DXd at DAR 8'],['−41%','Cluster lifetime with L-Arg'],['32.5 h','Modeled ADC drying cycle']],
     header:['Task','LUCAN-ADC','Sequence-only comparator'],
     rows:[
@@ -881,7 +881,9 @@ function adcCard(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
       <section class="measure xy-stack">${adcSweepPlot(214)}${adcHicPlot(180)}</section>
-      <section class="score crowd-validation">${impactStrip(s)}${wetLabSection(s)}<h3>Conjugate benchmarks</h3>${table(s.header,s.rows)}</section>
+      <section class="score crowd-validation">${impactStrip(s)}${wetLabSection(s)}<h3>Conjugate benchmarks</h3>${table(s.header,s.rows)}
+        <p class="crowd-handoff"><b>OEB-5 Containment Savings</b> · Screens payload clumping, L-arginine rescue, and Phenyl HP HIC cuts digitally before booking cytotoxic isolator suites.</p>
+      </section>
     </div>
   </article>`;
 }
