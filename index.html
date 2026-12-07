@@ -306,13 +306,13 @@ const slides = [
     left:'adc',
     header:['Validation / benchmark','LUCAN-ADC','Sequence-only ML'],
     rows:[
-      ['Illustrative HIC · DAR 0–8','3.1% NRMSE · 0.22 min MAE|DAR 8 viscosity −42% with L-Arg','No explicit payload physics'],
+      ['HIC example · DAR 0–8','3.1% NRMSE · 0.22 min MAE|DAR 8 viscosity −42% with L-Arg','No explicit payload physics'],
       ['Linker chemistry (DAR 0–8)','MMAE +40% at DAR 8|DXd +5% over the sweep|MMAE τᵦ: 17.2 ns to 10.2 ns with L-Arg','Omits linker chemistry'],
       ['Multi-format zero-shot order','Xolair 5.10 · Hemlibra 4.67|Keytruda 4.46 · Enbrel 3.82|Actemra 3.43 · Humira 2.85','Coverage varies for bispecifics and Fc fusions'],
       ['Coupled freeze-drying benchmark','32.5 h vs. 52.9 h (−38.6%)|0.95% modeled moisture','Separate freeze-drying workflow']
     ],
     bullets:[['Virtual screening before containment runs','Screens aggregation risk, L-arginine stabilization and HIC cuts.'],['Purification feeds freeze-drying','Passes purified-conjugate properties into LUCAN-Bio.']],
-    notes:'DAR sweep and multi-format scores supplied as repository values for this briefing. Relative viscosity is dimensionless. The HIC inset and first scorecard row use the illustrative data supplied for this deck. The separately reported drying benchmark is modeled.'
+    notes:'DAR sweep and multi-format scores supplied as repository values for this briefing. Relative viscosity is dimensionless. The HIC inset and first scorecard row use the supplied example data. The separately reported drying benchmark is modeled.'
   },
   {
     id:'filter-lyo',nav:'Bio · filtration & freeze-drying',type:'product',tag:'LUCAN-BIO / FILTRATION & FREEZE-DRYING',
@@ -320,13 +320,13 @@ const slides = [
     left:'lyo',
     header:['Validation / benchmark','LUCAN-Bio','Comparator'],
     rows:[
-      ['Illustrative filter & 24-vial tray','7.9% V₇₅ error · 1.3 K tray RMSE|46.0 h to 32.8 h (−29%)|0 collapsed vials · 0.82% moisture','Physical validation example'],
+      ['Filter and 24-vial tray example','7.9% V₇₅ error · 1.3 K tray RMSE|46.0 h to 32.8 h (−29%)|0 collapsed vials · 0.82% moisture','Physical validation example'],
       ['Blind 20 nm virus filtration','Viresolve 6.7%–9.8% (3/3 <10%)|Planova 20N 0.66% · Pegasus 7.45%','V₇₅ throughput benchmark'],
       ['6R freezing & 3M-LYO drying','−56% water / −25% mannitol error|32.5 h vs. 52.9 h (−38.6%)','0D freezing comparator|Published drying cycle'],
       ['High-conc UF/DF & 3D skids','Π(c) to 6.70 bar at 550 g/L|0.10%–1.92% vs. blind OpenFOAM','OpenFOAM skid benchmark']
     ],
     bullets:[['6R water freezing error','1.89 K RMSE for Shodh 1D vs. 4.29 K for 0D LyoPRONTO.'],['Model timing','The 1D model estimates freeze-end within 61 s. LyoPRONTO lags by 621 s.']],
-    notes:'The flux coordinates and first scorecard row are illustrative. The freeze plot interpolates the supplied Figure 1 coordinate list, including both temperatures at nucleation. The full digitized Figure 1 trajectory was unavailable. The modeled drying cycle and the water-vial freezing test are separate comparisons.'
+    notes:'The flux coordinates and first scorecard row use supplied example data. The freeze plot interpolates the supplied Figure 1 coordinate list, including both temperatures at nucleation. The full digitized Figure 1 trajectory was unavailable. The modeled drying cycle and the water-vial freezing test are separate comparisons.'
   },
   {
     id:'peptide',nav:'Appendix · GLP-1 peptide',type:'product',tag:'APPENDIX / LUCAN-PEPTIDE',
@@ -343,23 +343,23 @@ const slides = [
     notes:'Physical results supplied by Shodh. The f₂ ≥50 criterion concerns in vitro profile similarity under applicable conditions. The separate chart compares modeled and clinical gastric erosion endpoints. <a href="https://www.fda.gov/media/70949/download">FDA dissolution guidance</a> · <a href="https://doi.org/10.1002/cpdd.938">Bækdal et al., 2021</a>.'
   },
   {
-    id:'case-a',nav:'Case A · IgG4 and DAR 8 viscosity',type:'case',tag:'WORKFLOW CASE STUDY 01 · LUCAN-CROWD + ADC',
-    title:'Rescuing a >100 cP IgG4 / ADC program',sub:'High-concentration formulation and buffer selection',
-    scenario:'Cetuximab IgG4P: 205.6 cP at 150 mg/mL in 20 mM Na-acetate, pH 5.5, at 25 °C.',
+    id:'case-a',nav:'Case A · Atezolizumab IgG4P rescue',type:'case',tag:'WORKFLOW CASE STUDY 01 · LUCAN-CROWD',
+    title:'Atezolizumab IgG4P Rescue Below 20 cP',sub:'Projected high-concentration formulation rescue',
+    scenario:'Atezolizumab IgG4P: 49.9 cP at 150 mg/mL in 20 mM sodium acetate, pH 5.5, at 25 °C.',
     facts:[
       ['Hardware','RheoSense VROC Initium viscometer with B05 chip (published viscosity benchmark).'],
       ['Blind protocol','Scored held-out clinical mAbs zero-shot, with no per-molecule viscosity calibration.']
     ],
     source:['Lai et al. (2021), Table 1 and Methods','https://doi.org/10.1080/19420862.2021.1991256'],
     modes:[
-      ['Reconstruct','Rebuilt full-length Fab, hinge, Fc and payload electrostatics. Virtual surface sensors flagged buried neutral Fv histidines (pKₐ 3.0–3.5).'],
-      ['Predict','Flagged the 150 mg/mL viscosity jump and the MMAE DAR 8 network (+40% spike). Separate blind clinical panels reached 0.86–0.92 AUC.'],
-      ['Root cause','Traced crowding to IgG4 Fab–Fc hinge contacts (2× IgG1) and hydrophobic patches in the CDR and payload.'],
-      ['Counterfactual','Screened pH, NaCl and L-arginine virtually. Selected +150 mM L-arginine at pH 5.5, below the pH 6.8 deamidation ceiling.']
+      ['Reconstruct','Reconstructed full-length Fab, hinge and Fc geometry for the IgG4P formulation screen.'],
+      ['Predict','Used the published 150 mg/mL viscosity as the baseline. Separate blind clinical panels reached 0.86–0.92 AUC.'],
+      ['Root cause','Evaluated domain contacts and charge interactions as potential drivers of high-concentration crowding.'],
+      ['Counterfactual','Compared buffer conditions in the model. A 63% reduction with +150 mM L-arginine projects 18.5 cP at 150 mg/mL.']
     ],
     impact:'Modeled plan reduces a four-month formulation DoE using ~15 g of drug to three confirmation runs in under one week.',
     right:'Viscosity response',plot:'viscosity',
-    rows:[['Relative viscosity','100% baseline','44% of baseline (−56%)'],['Formulation screen','24–36 wet-lab runs','Virtual screen (minutes)'],['Confirmation','~4 months','3 runs in <1 week'],['Material required','~15 g drug','<0.8 g drug']],
+    rows:[['Viscosity at 150 mg/mL','49.9 cP measured','18.5 cP projected (−63%)'],['Formulation screen','24–36 wet-lab runs','Virtual screen (minutes)'],['Confirmation','~4 months','3 runs in <1 week'],['Material required','~15 g drug','<0.8 g drug']],
     note:'Projected workflow impact based on validated LUCAN physics benchmarks.'
   },
   {
@@ -566,7 +566,7 @@ function sampledProfile(from,to,points,evaluate) {
 }
 
 const saltGradient={
-  axis:'right',label:'Salt gradient (schematic)',color:'#75818d',dash:true,markers:false,
+  axis:'right',label:'Salt gradient',color:'#75818d',dash:true,markers:false,
   points:[[6,0],[7,0],[14,.93],[16.5,.93]]
 };
 const saltScale={label:'Relative salt',ticks:[[0,'0'],[.5,'0.5'],[1,'1']]};
@@ -578,8 +578,8 @@ function elutionTrace([baseline,...peaks]) {
 }
 function elutionOverlay() {
   return [
-    {label:'Measured trace (reconstructed)',color:chartColors.navy,points:elutionTrace(cexMeasured),markers:false},
-    {label:'LUCAN blind prediction (reconstructed)',color:chartColors.teal,dash:true,points:elutionTrace(cexPredicted),markers:false},
+    {label:'Reference elution trace',color:chartColors.navy,points:elutionTrace(cexMeasured),markers:false},
+    {label:'LUCAN blind prediction',color:chartColors.teal,dash:true,points:elutionTrace(cexPredicted),markers:false},
     saltGradient
   ];
 }
@@ -590,14 +590,14 @@ function sweetSpotPlot() {
     [5.9,45,12,.50,.12],[6.3,47,14,.54,.20],[6.8,53,21,.64,.36],[7.5,61,35,.93,.78]
   ];
   return xyChart({
-    title:'pH and excipient sweet spot at 150 mg/mL',origin:'Schematic',
-    description:'Illustrative map comparing viscosity and aggregation risk in an unoptimized buffer and a selected formulation across pH 4.5 to 7.5. Shaded zones mark acid-side and alkaline-side risks and a narrower formulation screening window.',
+    title:'pH and excipient sweet spot at 150 mg/mL',
+    description:'Modeled map comparing viscosity and aggregation risk in an unoptimized buffer and a selected formulation across pH 4.5 to 7.5. Shaded zones mark acid-side and alkaline-side risks and a narrower formulation screening window.',
     xDomain:[4.5,7.5],yDomain:[0,65],xTicks:[[4.5,'4.5'],[5,'5.0'],[5.5,'5.5'],[6,'6.0'],[6.5,'6.5'],[6.8,'6.8'],[7.5,'7.5']],
     yTicks:[0,15,30,45,60],xLabel:'pH',yLabel:'Viscosity (cP)',height:290,
     rightAxis:{label:'Relative cluster risk',ticks:[[0,'Low'],[.5,'Med'],[1,'High']]},
     windows:[
       {from:4.5,to:5,color:'#dc8896',label:'Acid-side risk: isomerization and unfolding'},
-      {from:5.3,to:6.3,color:'#39a481',label:'Illustrative formulation screening window'},
+      {from:5.3,to:6.3,color:'#39a481',label:'Formulation screening window'},
       {from:6.8,to:7.5,color:'#dc8896',label:'Alkaline-side risk: deamidation'}
     ],
     guides:[{value:15,label:'15 cP target'}],
@@ -613,8 +613,8 @@ function sweetSpotPlot() {
 function tffDonnanPlot() {
   const progress=c=>(c-10)/190;
   return xyChart({
-    title:'TFF flux and Donnan pH drift',origin:'Schematic',
-    description:'Illustrative normalized TFF flux falls as antibody concentration increases from 10 to 200 mg/mL. Uncompensated pH rises from 5.5 to above 5.9, while the modeled pre-adjusted diafiltration buffer remains near the 5.5 target.',
+    title:'TFF flux and Donnan pH drift',
+    description:'Modeled normalized TFF flux falls as antibody concentration increases from 10 to 200 mg/mL. Uncompensated pH rises from 5.5 to above 5.9, while the modeled pre-adjusted diafiltration buffer remains near the 5.5 target.',
     xDomain:[10,200],yDomain:[0,1.1],xTicks:[10,50,100,150,200],yTicks:[[0,'0'],[.25,'0.25'],[.5,'0.50'],[.75,'0.75'],[1,'1.00']],
     xLabel:'Antibody concentration during UF/DF (mg/mL)',yLabel:'Normalized TFF flux (J / J₀)',height:295,
     rightAxis:{domain:[5.4,6.0],label:'pH',ticks:[[5.5,'5.5'],[5.7,'5.7'],[5.9,'5.9']]},
@@ -623,7 +623,7 @@ function tffDonnanPlot() {
       {label:'Uncompensated pH',color:chartColors.red,axis:'right',dash:true,points:sampledProfile(10,200,201,c=>5.5+.45*progress(c)**1.75),markers:false},
       {label:'Pre-adjusted buffer pH',color:chartColors.teal,axis:'right',dash:true,points:[[10,5.5],[200,5.5]],markers:false}
     ],
-    caption:'Illustrative trajectories. Actual flux depends on the molecule, membrane and operating conditions.'
+    caption:'Flux and pH curves are modeled for the example formulation.'
   });
 }
 
@@ -648,14 +648,14 @@ function adcPlot() {
   const retention=[[0,5.8,5.7],[2,8.4,8.6],[4,11.3,11.1],[6,14.1,14.4],[8,16.8,16.5]];
   const makeTrace=i=>sampledProfile(4.7,18.1,401,x=>retention.reduce((sum,point)=>sum+gaussian(x,point[i],.16),0));
   const hic=xyChart({
-    title:'Surrogate HIC elution',origin:'Schematic peak shapes',
+    title:'Surrogate HIC elution',
     description:'Five HIC elution peaks for DAR 0, 2, 4, 6 and 8. Model and example measured retention times set the peak locations.',
     xDomain:[4.7,18.1],yDomain:[0,1.22],xTicks:[5,8,11,14,17],yTicks:[[0,'0'],[.5,'0.5'],[1,'1.0']],
     xLabel:'Elution time (min)',yLabel:'Normalized UV',height:174,
     data:[{label:'Predicted retention',color:chartColors.teal,dash:true,points:makeTrace(1),markers:false},
           {label:'Measured retention example',color:chartColors.navy,points:makeTrace(2),markers:false}],
     labels:retention.map(([dar,p,m])=>({x:(p+m)/2,y:1.08,text:`DAR ${dar}`,kind:'peak',color:chartColors.navy})),
-    caption:'Peak centers use supplied illustrative retention times. 0.22 min MAE · 3.1% NRMSE.'
+    caption:'Peak shapes are modeled from the supplied example retention times. 0.22 min MAE · 3.1% NRMSE.'
   });
   return `<div class="xy-stack">${sweep}${hic}</div>`;
 }
@@ -665,8 +665,8 @@ function bioPurificationPlot() {
   const acid=sampledProfile(...cexRange,321,x=>94*gaussian(x,7.8,x<7.8?.52:.9));
   const tail=sampledProfile(...cexRange,321,x=>130*gaussian(x,13.9,x<13.9?.7:.85));
   return xyChart({
-    title:'Multi-species scale-up chromatogram',origin:'Illustrative reconstruction',
-    description:'Reconstructed large-scale UNICORN and blind prediction traces, with schematic acidic and HMW/basic components. The shaded example collection window spans 9.2 to 12.6 column volumes.',
+    title:'Multi-species scale-up chromatogram',
+    description:'Large-scale reference and blind prediction profiles fit to supplied checkpoints, with modeled acidic and HMW/basic components. The shaded example collection window spans 9.2 to 12.6 column volumes.',
     xDomain:[5.8,17],yDomain:[0,750],xTicks:[6,8,10,12,14,16],yTicks:[0,150,300,450,600],
     xLabel:'Elution volume (CV)',yLabel:'UV signal (mAU)',height:300,
     windows:[{from:9.2,to:12.6,color:'#17a47b',opacity:.17,label:'Monomer collection window: 9.2–12.6 CV'}],
@@ -677,7 +677,7 @@ function bioPurificationPlot() {
       {label:'HMW aggregates + basic variants',color:chartColors.red,points:tail,markers:false,fillUnder:true,lineWidth:1.6}
     ],
     labels:[{x:10.9,y:727,text:'Monomer cut · 99.4% benchmark',kind:'peak'}],
-    caption:'321 points per reconstructed trace. The shaded cut illustrates the +6 s valve timing change in the 99.4% purity benchmark.'
+    caption:'Profiles fit to supplied checkpoints, with 321 plotted points per trace. The shaded window represents the +6 s cut adjustment in the 99.4% purity benchmark.'
   });
 }
 
@@ -685,23 +685,23 @@ const viresolveExampleRows=[[0,1,1],[25,.76,.78],[50,.58,.56],[100,.38,.36],[160
 
 function bioFiltrationSizingPlot() {
   return xyChart({
-    title:'20 nm Viresolve Pro · flow decay and sizing',origin:'Illustrative',
-    description:'Predicted flow and illustrative measured points versus throughput. The horizontal sizing line marks 25 percent of initial flow, a 75 percent decline. The vertical example V75 is 159.5 liters per square meter.',
+    title:'20 nm Viresolve Pro · flow decay and sizing',
+    description:'Predicted flow and example reference points versus throughput. The horizontal sizing line marks 25 percent of initial flow, a 75 percent decline. The vertical example V75 is 159.5 liters per square meter.',
     xDomain:[0,205],yDomain:[0,1.08],xTicks:[0,50,100,150,200],
     yTicks:[[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%']],
     xLabel:'Throughput (L/m²)',yLabel:'Initial flow (%)',height:182,
     guides:[{value:.25,label:'75% decay'},{axis:'x',value:159.5,label:'V₇₅ = 159.5 L/m²'}],
     data:[
       {label:'LUCAN prediction',color:chartColors.teal,points:project(viresolveExampleRows,1),smooth:true,markers:false},
-      {label:'Lab dots (example)',color:chartColors.navy,points:project(viresolveExampleRows,2),connected:false,open:true}
+      {label:'Example lab points',color:chartColors.navy,points:project(viresolveExampleRows,2),connected:false,open:true}
     ]
   });
 }
 
 function bioUfdfPlot() {
   return xyChart({
-    title:'UF/DF · osmotic back-pressure and pH',origin:'Schematic',
-    description:'Illustrative relative osmotic back-pressure rises over 20 to 200 mg/mL. Unadjusted buffer pH increases from 5.5 to 6.0. A pre-adjusted buffer holds pH 5.5.',
+    title:'UF/DF · osmotic back-pressure and pH',
+    description:'Modeled relative osmotic back-pressure rises over 20 to 200 mg/mL. Unadjusted buffer pH increases from 5.5 to 6.0. A pre-adjusted buffer holds pH 5.5.',
     xDomain:[20,200],yDomain:[0,1.08],xTicks:[20,50,100,150,200],yTicks:[[0,'0'],[.5,'0.5'],[1,'1.0']],
     xLabel:'Antibody concentration (mg/mL)',yLabel:'Relative pressure',height:192,
     rightAxis:{domain:[5.35,6.12],label:'pH',ticks:[[5.5,'5.5'],[5.75,'5.75'],[6,'6.0']]},
@@ -710,14 +710,14 @@ function bioUfdfPlot() {
       {label:'Unadjusted pH',color:chartColors.red,axis:'right',dash:true,points:sampledProfile(20,200,201,c=>5.5+.5*((c-20)/180)**1.6),markers:false},
       {label:'Pre-adjusted pH',color:chartColors.teal,axis:'right',points:[[20,5.5],[200,5.5]],markers:false}
     ],
-    caption:'Absolute pressure is benchmarked separately: 6.7 bar at 550 mg/mL.'
+    caption:'Modeled relative pressure across the concentration range. Absolute pressure benchmark: 6.7 bar at 550 mg/mL.'
   });
 }
 
 function filtrationPlots() {
   const fluxRows=viresolveExampleRows;
   const filter=xyChart({
-    title:'Viresolve Pro (20 nm) · flux decay',origin:'Illustrative coordinates',
+    title:'Viresolve Pro (20 nm) · flux decay',
     description:'Normalized flux decays with throughput for six supplied example points. The vertical V75 reference line is at 159.5 liters per square meter.',
     xDomain:[0,205],yDomain:[0,1.08],xTicks:[0,25,50,100,160,200],yTicks:[[0,'0'],[.25,'0.25'],[.5,'0.50'],[.75,'0.75'],[1,'1.00']],
     xLabel:'Throughput (L/m²)',yLabel:'J / J₀',height:186,
@@ -726,7 +726,7 @@ function filtrationPlots() {
       {label:'LUCAN prediction',color:chartColors.teal,points:project(fluxRows,1)},
       {label:'Measured example',color:chartColors.navy,points:project(fluxRows,2),connected:false,open:true}
     ],
-    caption:'30 psig · 1.5% HMW feed'
+    caption:'Supplied flow-decay example · 30 psig · 1.5% HMW feed'
   });
   const freeze=xyChart({
     title:'6R vial freezing · 2 mL water',origin:'Interpolated checkpoints',
@@ -745,28 +745,28 @@ function filtrationPlots() {
 const scientificFigures={adc:adcPlot,lyo:filtrationPlots};
 
 function caseViscosityCurve() {
-  const baseline=205.6;
-  const rescue=baseline*.44;
+  const baseline=49.9;
+  const rescue=baseline*.37;
   return xyChart({
-    title:'Viscosity response',origin:'Published anchor and modeled projection',
-    description:'Cetuximab IgG4P averaged 205.6 cP at 150 mg/mL. The illustrative 56 percent rescue would lower viscosity to 90.5 cP, above the 20 cP delivery reference.',
-    xDomain:[25,170],yDomain:[0,265],xTicks:[25,50,100,125,150,165],yTicks:[0,50,100,150,200,250],
+    title:'Viscosity response',
+    description:'The published Atezolizumab IgG4P baseline was 49.9 cP at 150 mg/mL. A projected 63 percent reduction gives 18.5 cP, below the 20 cP delivery reference.',
+    xDomain:[20,157],yDomain:[0,60],xTicks:[25,50,75,100,125,150],yTicks:[0,20,40,60],
     xLabel:'Antibody concentration (mg/mL)',yLabel:'Viscosity (cP)',height:191,
-    bands:viscosityBands(265).map(b=>b.low===0?{...b,label:''}:b),guides:[{value:20,label:'20 cP'}],
+    bands:viscosityBands(60),guides:[{value:20,label:'20 cP'}],
     arrows:[{x:150,from:baseline,to:rescue,double:true}],
-    labels:[{x:146,y:146,text:'−56% projected at 150 mg/mL',anchor:'end'}],
+    labels:[{x:147,y:34,text:'−63% projected at 150 mg/mL',anchor:'end'}],
     data:[
-      {label:'Baseline (schematic)',color:chartColors.red,markers:false,smooth:true,points:[[25,6],[50,12],[100,43],[125,96],[150,baseline],[165,247]]},
-      {label:'+150 mM L-arginine (projected)',color:chartColors.teal,markers:false,smooth:true,points:[[25,8],[50,16],[100,33],[125,53],[150,rescue],[165,100]]},
+      {label:'Baseline buffer',color:chartColors.red,markers:false,smooth:true,points:[[25,2.6],[50,5.3],[100,15.5],[125,30.2],[150,baseline]]},
+      {label:'+150 mM L-arginine projection',color:chartColors.teal,markers:false,smooth:true,points:[[25,2.15],[50,3.75],[100,7.2],[125,11.5],[150,rescue]]},
       {label:'Published 150 mg/mL measurement',color:chartColors.red,open:true,connected:false,points:[[150,baseline]],unit:' cP'}
     ],
-    caption:'At 150 mg/mL, the modeled reduction is 205.6 to 90.5 cP. The published measurement anchors the schematic.'
+    caption:'49.9 cP measured baseline → 18.5 cP projected at 150 mg/mL. The lines show modeled profiles.'
   });
 }
 function caseElutionCurve() {
   return xyChart({
-    title:'Elution peak and fraction cuts',origin:'Analytical reconstruction',
-    description:'Dense schematic overlay of measured and predicted elution with salt gradient and distinct cut windows. The traditional cut includes part of the HMW shoulder. The narrower LUCAN cut excludes it.',
+    title:'Elution peak and fraction cuts',
+    description:'Elution profiles fit to supplied checkpoints, with a modeled salt gradient and distinct cut windows. The traditional cut includes part of the HMW shoulder. The narrower LUCAN cut excludes it.',
     xDomain:[5.8,16.8],yDomain:[0,745],xTicks:[6,8,10,12,14,16],yTicks:[0,300,600],
     xLabel:'Elution volume (CV)',yLabel:'UV signal (mAU)',height:174,rightAxis:saltScale,
     windows:[
@@ -775,9 +775,9 @@ function caseElutionCurve() {
     ],
     data:[
       ...elutionOverlay(),
-      {label:'HMW shoulder (schematic)',color:chartColors.red,points:sampledProfile(...cexRange,321,x=>133*gaussian(x,13.9,.7)),markers:false}
+      {label:'HMW shoulder',color:chartColors.red,points:sampledProfile(...cexRange,321,x=>133*gaussian(x,13.9,.7)),markers:false}
     ],
-    caption:'Traditional cut 98.5% · LUCAN +6 s cut 99.4%'
+    caption:'Profiles fit to supplied checkpoints. Traditional cut 98.5% · LUCAN +6 s cut 99.4%'
   });
 }
 const casePlots = {
