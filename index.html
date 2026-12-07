@@ -444,6 +444,14 @@ body{display:grid;justify-items:center;align-items:center;min-height:100vh;min-h
 .deployment-flow li{position:relative;display:grid;align-content:center;min-height:66px;padding:9px 13px;border:1px solid var(--edge);border-radius:9px;background:var(--wash);color:var(--ink);font:700 16px/1.25 Arial,sans-serif}
 .deployment-flow li:nth-child(2){background:var(--ink);border-color:var(--ink);color:#fff}
 .deployment-flow li:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-26px;transform:translateY(-50%);color:var(--teal);font:700 21px/1 Arial,sans-serif}
+.deployment-flow ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pilot-criteria .pilot-criteria-scope{margin:0 0 7px;color:var(--muted);font:14px/1.25 Arial,sans-serif}
+.methodology-terms{display:grid;gap:10px;margin:10px 0 0}
+.methodology-terms div{padding:11px 13px;border:1px solid var(--edge);border-radius:10px;background:var(--wash)}
+.methodology-terms dt{font-weight:750;color:var(--ink)}
+.methodology-terms dd{margin:5px 0 0;color:var(--ink);font:15px/1.4 Arial,sans-serif}
+.methodology-slide .evidence-tiers th:first-child{width:34%}
+.methodology-slide .evidence-tiers td,.methodology-slide .evidence-tiers th{padding:11px 9px}
 </style>
 </head>
 <body>
@@ -476,7 +484,7 @@ const slides = [
     title:'Shodh Studio · Purification Scale-Up',sub:''},
   {id:'chromatography',nav:'Bio · overview',type:'bioPurification',tag:'QUESTION 01 · PRODUCT 01 · LUCAN-BIO',
     title:'From Minimal Bench Runs to Commercial Manufacturing',sub:'',
-    impact:[['2 × 1 mL','Calibration'],['118×','Scale-up'],['99.4%','Pool purity'],['14–39%','Faster lyo']],
+    impact:[['2 × 1 mL','Calibration'],['118×','Scale-up'],['99.4%','Pool purity'],['14–39%','Projected cycle cut']],
     uses:[
       'Rank CEX, HIC and multimodal resins zero-shot. Forecast commercial elution and fouling.',
       'Fit two 1 mL UNICORN runs in <60 s. Use micro-filter and CAD data to resolve four species and 40+ skid channels.',
@@ -514,7 +522,7 @@ const slides = [
       ['Multi-specific formats','mAbs · bispecifics · Fc fusions','Xolair → Hemlibra → Enbrel → Humira']
     ]},
   {id:'adc',nav:'ADC · high-DAR conjugates',type:'adcCard',tag:'QUESTION 03 · PRODUCT 03 · LUCAN-ADC',
-    title:'De-Risk DAR 8 Linker Clumping & HIC Cuts Before Containment Runs',sub:'',
+    title:'Predict DAR-Dependent Clustering & HIC Cuts Before Containment Runs',sub:'',
     studyKeys:['adc']},
   {id:'prospective-validation',nav:'Prospective wet-lab validation',type:'prospective',tag:'PROSPECTIVE WET-LAB VALIDATION',
     title:'Predicted Before the Experiment. Verified in the Lab.',
@@ -564,7 +572,9 @@ const slides = [
   },
   {id:'peptide',nav:'Peptide · cross-modality benchmarks',type:'peptideAppendix',tag:'APPENDIX A3 · PRODUCT 04 · LUCAN-PEPTIDE',
     title:'Cross-Modality Breadth in Peptide Purification and Oral Delivery',sub:'',
-    impact:[['84.7 vs. 85.0 min','Blind prediction vs. observed erosion · 50 mL'],['118×','Preparative HPLC scale-up'],['−10% to −43%','Acetonitrile across separate benchmarks']]}
+    impact:[['84.7 vs. 85.0 min','Blind prediction vs. observed erosion · 50 mL'],['118×','Preparative HPLC scale-up'],['−10% to −43%','Acetonitrile across separate benchmarks']]},
+  {id:'methodology',nav:'Methodology & evidence tiers',type:'methodology',tag:'APPENDIX A4',
+    title:'Methodology & Evidence Tiers',sub:''}
 ];
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -587,7 +597,7 @@ const resultRows = {
   adc:[adc.study,`DAR 4 at ${fixed(adc.dar4,2)} min · −${adc.rescue}% UF/DF viscosity`,`DAR 4 at ${adc.measuredDar4} min · DAR 0–8 resolved · −${adc.measuredRescue}% viscosity with L-Arg`,`0.24 min at DAR 4 · ${adc.hicError}% panel HIC error`]
 };
 function resultsTable(keys, compact=false) {
-  const headings=compact?['Study','Locked prediction','Measured result','Deviation']:['Study & instrument','Locked prediction','Measured instrument result','Deviation'];
+  const headings=compact?['Study','Locked prediction','Measured result','Deviation']:['Study & instrument','Locked prediction','Measured instrument result (± SD where available)','Deviation'];
   return `<div class="table-wrap results-table"><table><thead><tr>${headings.map(label=>`<th scope="col">${e(label)}</th>`).join('')}</tr></thead><tbody>${keys.map(key=>{const [study,prediction,measurement,deviation]=resultRows[key];return `<tr><th scope="row">${compact?e(study.split('|')[0]):withBreaks(study)}</th><td>${e(prediction)}</td><td>${e(measurement)}</td><td>${e(deviation)}</td></tr>`;}).join('')}</tbody></table></div>`;
 }
 function wetLabSection(s) {
@@ -1051,7 +1061,7 @@ const studioCapture = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSU
 function studio(s) {
   const modeActions=['Predict scale-up and concentration risk','42 reconstructed state channels','Solve for buffer and process settings','Map the operating window'];
   return `<article class="slide crowd-split studio-slide" aria-labelledby="slide-title">${slideHeading(s)}
-    <figure class="studio-frame"><img class="studio-capture" src="${studioCapture}" alt="Shodh Studio LUCAN-Bio view showing the factory cut, 99.4% pool purity, and five 0.51 m² Magnus 2.1 filter modules."><figcaption class="studio-outcome">Optimized scenario · 99.4% modeled pool purity · 5 × 0.51 m² Magnus 2.1 modules</figcaption></figure>
+    <figure class="studio-frame"><img class="studio-capture" src="${studioCapture}" alt="Shodh Studio LUCAN-Bio view showing the factory cut, 99.4% pool purity, and five 0.51 m² Magnus 2.1 filter modules."><figcaption class="studio-outcome">1,000 L clinical simulation scenario · Prospective 50 mL lab validation shown on Slide 10.</figcaption></figure>
     <div class="studio-modes">${physicsModes.map((mode,i)=>`<div><strong>${i+1}. ${e(mode)}</strong><span>${e(modeActions[i])}</span></div>`).join('')}</div>
   </article>`;
 }
@@ -1206,17 +1216,18 @@ function prospective(s) {
 function deployment(s) {
   const cards=[
     ['Zero Historical Fine-Tuning','Run physics with structural inputs and minimal calibration. No historical training datasets are required.'],
-    ['Air-Gapped VPC + MIT CLI','Containerized Docker deployment inside AbbVie’s VPC (NVIDIA NIM-compatible), paired with our MIT-licensed screening CLI.'],
+    ['Private VPC / On-Premises + MIT CLI','Containerized Docker deployment inside AbbVie’s VPC (NVIDIA NIM-compatible), paired with our MIT-licensed screening CLI.'],
     ['Native Instrument Files + FDE','Direct UNICORN, m-VROC, and LyoStar file ingestion supported by a dedicated Shodh forward-deployed engineer.']
   ];
   return `<article class="slide crowd-split deployment-slide" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="validation-panels">${cards.map(([title,copy])=>`<section class="validation-panel"><h3>${e(title)}</h3><p>${e(copy)}</p></section>`).join('')}</div>
     <section class="deployment-flow" aria-labelledby="deployment-flow-title">
-      <h3 id="deployment-flow-title">Data flow inside AbbVie’s VPC</h3>
+      <h3 id="deployment-flow-title">AbbVie VPC Data-Boundary Diagram</h3>
       <ol>
-        <li>Raw UNICORN files or molecular structures</li>
-        <li>LUCAN container inside AbbVie’s VPC</li>
-        <li>QbD setpoints for validation</li>
+        <li>Inputs</li>
+        <li>LUCAN Physics Inference</li>
+        <li>Shodh Studio</li>
+        <li>Process Setpoints</li>
       </ol>
     </section>
     <div class="prospective-evidence"><strong>AbbVie-controlled data boundary</strong><p>Sequences, raw instrument files, and prediction outputs stay in the pilot environment.</p></div>
@@ -1239,13 +1250,40 @@ function closing(s) {
   return `<article class="slide crowd-split pilot-slide" aria-labelledby="slide-title">${slideHeading(s)}
     <dl class="pilot-rows">${pilot.map(([label,copy])=>`<div><dt>${e(label)}</dt><dd>${e(copy)}</dd></div>`).join('')}</dl>
     <section class="pilot-criteria"><h3>Proposed Pilot Acceptance Criteria</h3>
+      <p class="pilot-criteria-scope">Criteria apply to the 1–2 selected workflows.</p>
       <table><thead><tr><th scope="col">Workflow</th><th scope="col">Proposed acceptance criterion</th></tr></thead><tbody>
       ${criteria.map(([label,criterion])=>`<tr><th scope="row">${e(label)}</th><td>${e(criterion)}</td></tr>`).join('')}
       </tbody></table>
     </section>
+    <div class="prospective-evidence"><strong>Next step</strong><p>Select 1–2 priority workflows and confirm acceptance criteria in a 30-minute technical scoping session.</p></div>
   </article>`;
 }
-const views = {cover,shift,workflow,studio,crowdUses,crowdValidation,bioPurification,bioFiltration,adcCard,peptideAppendix,prospective,deployment,closing,case:caseStudy};
+function methodology(s) {
+  const terms=[
+    ['± SD','Mean ± one sample standard deviation across replicate measurements of the same condition, where supplied. Record replicate count and whether they were technical replicates or independent runs.'],
+    ['Trace NRMSE','Align predicted and measured samples on a shared volume, time, or throughput grid. Compute RMSE as the square root of the mean squared pointwise residual. Report NRMSE as 100 × RMSE divided by the declared normalizer, such as measured peak-to-peak span. Record the comparison window, alignment rule, and denominator.'],
+    ['SHA-256 custody','Freeze and timestamp the prediction files, configuration, and metric definitions before unblinding. Record their SHA-256 digests in a manifest, retain the original instrument exports, and verify digests before scoring.']
+  ];
+  const evidence=[
+    ['50× prospective lab','Two 1 mL calibration runs followed by a blind 50 mL HiScale Capto S comparison. Slide 10 summarizes the reported results.'],
+    ['118× external benchmark','Published overloaded chromatography scale-up used to evaluate purity and recovery.'],
+    ['1,000 L Studio scenario','Clinical-scale simulation used to demonstrate the workflow and predicted setpoints.'],
+    ['BSL-1 surrogate','Surrogate HIC and viscosity measurements. Therapeutic ADC clustering on Slide 09 is evaluated by simulation.']
+  ];
+  return `<article class="slide crowd-split methodology-slide" aria-labelledby="slide-title">${slideHeading(s)}
+    <div class="evidence-layout">
+      <section class="measure" aria-labelledby="measurement-methods"><h3 id="measurement-methods">Measurement &amp; custody</h3>
+        <dl class="methodology-terms">${terms.map(([term,definition])=>`<div><dt>${e(term)}</dt><dd>${e(definition)}</dd></div>`).join('')}</dl>
+      </section>
+      <section class="score" aria-labelledby="evidence-tiers"><h3 id="evidence-tiers">Evidence tiers in this briefing</h3>
+        <div class="table-wrap"><table class="evidence-tiers"><thead><tr><th scope="col">Tier</th><th scope="col">What was evaluated</th></tr></thead><tbody>
+          ${evidence.map(([tier,scope])=>`<tr><th scope="row">${e(tier)}</th><td>${e(scope)}</td></tr>`).join('')}
+        </tbody></table></div>
+      </section>
+    </div>
+  </article>`;
+}
+const views = {methodology,cover,shift,workflow,studio,crowdUses,crowdValidation,bioPurification,bioFiltration,adcCard,peptideAppendix,prospective,deployment,closing,case:caseStudy};
 const deck = document.querySelector('#deck');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
