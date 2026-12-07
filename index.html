@@ -222,6 +222,13 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .crowd-split .xy-caption{font-size:9pt}
 .prospective-evidence{border:1px solid var(--teal);border-left-width:3px;border-radius:6px;background:var(--wash);padding:10px 12px;margin:0 0 14px;color:var(--teal);font-size:14px;line-height:1.35}
 .prospective-evidence p{margin-top:3px;color:var(--muted);font-size:12px}
+.validation-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 16px}
+.validation-panel{min-width:0;border:1px solid var(--edge);border-radius:8px;padding:15px;background:#f8fbf9}
+.validation-panel h3+p{margin-top:9px;color:var(--muted);line-height:1.4}
+.closing-offers .validation-panel+.validation-panel{margin-top:12px}
+.crowd-rescue .evidence-layout{margin-top:13px}
+.crowd-rescue .figure{margin-top:0}
+@media(max-width:760px){.validation-panels{grid-template-columns:1fr}}
 @media(max-width:580px){.product-impact .kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.product-impact .kpi:nth-child(odd){border-left:0}}
 
 .case-context p{font-size:inherit}
@@ -344,6 +351,12 @@ const slides = [
     ],
     notes:'DAR and multi-format rankings are supplied repository benchmarks. The HIC profile illustrates peak order and a representative cut. The drying cycle is a separate modeled benchmark.'
   },
+  {id:'prospective-validation',nav:'Prospective validation',type:'prospective',tag:'PROSPECTIVE PHYSICAL VALIDATION',
+    title:'Prospective Physical Validation & SHA-256 Blind Custody',
+    sub:'Compare locked predictions with instrument exports on the same samples, conditions, and endpoints.'},
+  {id:'closing',nav:'Deployment & Q1 early access',type:'closing',tag:'DEPLOYMENT & Q1 EARLY ACCESS',
+    title:'Zero Sequence Egress—Two Fast Paths to Start',
+    sub:'A historical challenge with anonymized data or an isolated pilot inside AbbVie’s VPC.'},
   {
     id:'case-a',nav:'Case A · Atezolizumab IgG4P rescue',type:'case',tag:'WORKFLOW CASE STUDY 01 · LUCAN-CROWD',
     title:'Atezolizumab IgG4P Rescue Below 20 cP',sub:'Projected high-concentration formulation rescue',
@@ -935,6 +948,14 @@ function caseStudy(s) {
         <p class="small">${e(s.note)}</p></section>
     </div></article>`;
 }
+function crowdRescuePanel() {
+  const ranking=[['Xolair · IgG1','5.10','',false],['Hemlibra · bispecific','4.67','',true],['Keytruda · IgG4','4.46','',false],['Enbrel · Fc fusion','3.82','',true],['Actemra · IgG1','3.43','',false],['Humira · IgG1','2.85','',false]];
+  return `<details class="notes crowd-rescue"><summary>Multi-Specific Triage &amp; Paratope-Masked Mutation Rescue</summary>
+    <div class="evidence-layout">
+      <section class="measure">${barFigure('Zero-shot ranking · 150 mg/mL',ranking,5.5,'Supplied repository benchmark · relative viscosity score. The Fv-only comparator does not cover Enbrel.')}</section>
+      <section class="score"><h3>Screen non-CDR surface edits</h3><p>Evaluate wild type, each framework single mutant, and the double mutant against &lt;15 cP and &lt;15 N targets. Mask the CDRs and confirm binding with a separate assay.</p></section>
+    </div></details>`;
+}
 function crowdUses(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
@@ -949,7 +970,7 @@ function crowdUses(s) {
         </div>
         <p class="crowd-handoff"><b>Formulation targets</b> · &lt;15 cP · &lt;15 N pen force · two-year chemical shelf life</p>
       </section>
-    </div>${impactStrip(s)}</article>`;
+    </div>${impactStrip(s)}${crowdRescuePanel()}</article>`;
 }
 function crowdValidation(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
@@ -983,7 +1004,35 @@ function bioFiltration(s) {
       </section>
     </div></article>`;
 }
-const views = {cover,shift,workflow,crowdUses,crowdValidation,bioPurification,bioFiltration,productUses,productValidation,technicalScorecard,case:caseStudy};
+function prospective(s) {
+  const assays=[
+    ['VAL-VISC','150 mg/mL strip-and-rescue','Compare viscosity and 27G glide force across biologic formats and buffer conditions.'],
+    ['VAL-SCALE','1 mL → 50 mL Capto S CEX','Calibrate on two 1 mL runs. Compare blind UV and offline SEC-HPLC with the 50 mL run.'],
+    ['VAL-LYO','24-vial 6R tray drying','Compare predicted and measured edge and center temperatures, cycle endpoint, and cake integrity.']
+  ];
+  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
+    <div class="validation-panels">${assays.map(([label,title,description])=>`<section class="validation-panel"><p class="section-cap">${e(label)}</p><h3>${e(title)}</h3><p>${e(description)}</p></section>`).join('')}</div>
+    <div class="prospective-evidence"><strong>SHA-256 blind custody</strong><p>Freeze the protocol and prediction files → share a timestamped SHA-256 manifest before unblinding → compare with the raw instrument exports.</p></div>
+  </article>`;
+}
+function closing(s) {
+  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
+    <div class="evidence-layout">
+      <section class="measure"><h3>What AbbVie IT and Legal Can Review</h3>
+        <ul class="crowd-use-list">
+          <li><strong>MIT-licensed CLI entry</strong><p>Proposed release for commercial forward screening. Planned install command <code>pip install shodh-crowd</code>.</p></li>
+          <li><strong>Air-gapped Shodh Studio VPC</strong><p>Scope a Docker deployment for forward solvers and inverse optimization, with NVIDIA NIM integration for review. Sequences and UNICORN files stay inside AbbVie during the pilot.</p></li>
+          <li><strong>Dedicated forward-deployed engineer</strong><p>An embedded engineer leads calibration and custom skid setup.</p></li>
+        </ul>
+      </section>
+      <section class="score closing-offers"><h3>Two Paths to Start</h3>
+        <div class="validation-panel"><p class="section-cap">PATH 01 · 2 WEEKS · $0 / MUTUAL NDA</p><h3>48-Hour Blind Historical Challenge</h3><p>Provide two approved, anonymized CSVs from 1 mL UNICORN runs or 3.4 cm² Viresolve Pro runs. Receive SHA-256-locked blind scale-up predictions within 48 hours of data intake.</p></div>
+        <div class="validation-panel"><p class="section-cap">PATH 02 · 8 WEEKS · $75K–$150K INCLUDING FDE</p><h3>Q1 Early Access VPC Pilot</h3><p>Benchmark 5–10 AbbVie mAbs, multi-specifics, or ADCs inside AbbVie’s firewall across viscosity, UF/DF, polishing, and filtration.</p></div>
+      </section>
+    </div>
+  </article>`;
+}
+const views = {cover,shift,workflow,crowdUses,crowdValidation,bioPurification,bioFiltration,productUses,productValidation,technicalScorecard,prospective,closing,case:caseStudy};
 const deck = document.querySelector('#deck');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
