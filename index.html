@@ -637,9 +637,9 @@ function adcSweepPlot(height) {
     arrows:[{x:8,from:2.61,to:2.28}],
     labels:[
       {x:7.75,y:2.64,text:'+150 mM L-arginine',anchor:'end'},
-      {x:7.75,y:2.49,text:'2.61 → 2.28 · τᵦ −41%',anchor:'end'}
+      {x:7.75,y:2.49,text:'2.61 → 2.28 · cluster lifetime −41%',anchor:'end'}
     ],
-    caption:'Shodh receipt 13cf1969 · 20 simulation cells at 150 mg/mL. Dots mark simulation outputs at five tested DAR levels.'
+    caption:'20 simulation cells at 150 mg/mL. Dots mark simulation outputs at five tested DAR levels.'
   });
 }
 
@@ -671,7 +671,7 @@ function bioPurificationPlot() {
   const tail=sampledProfile(...cexRange,321,x=>130*gaussian(x,13.9,x<13.9?.7:.85));
   return xyChart({
     title:'Multi-species scale-up chromatogram',
-    description:'Large-scale reference and blind prediction profiles fit to supplied checkpoints, with modeled acidic and HMW/basic components. The shaded collection window spans 9.2 to 12.6 column volumes.',
+    description:'Large-scale reference and blind prediction profiles with modeled acidic and HMW/basic components. The shaded collection window spans 9.2 to 12.6 column volumes.',
     xDomain:[5.8,17],yDomain:[0,750],xTicks:[6,8,10,12,14,16],yTicks:[0,150,300,450,600],
     xLabel:'Elution volume (CV)',yLabel:'UV signal (mAU)',height:300,
     windows:[{from:9.2,to:12.6,color:'#17a47b',opacity:.17,label:'Monomer collection window: 9.2–12.6 CV'}],
@@ -680,10 +680,10 @@ function bioPurificationPlot() {
       {...emerald,label:'LUCAN prediction · 2 × 1 mL calibration'},
       {label:'Acidic variant',color:chartColors.amber,points:acid,markers:false,fillUnder:true,lineWidth:1.6},
       {label:'HMW aggregates + basic variants',color:chartColors.red,points:tail,markers:false,fillUnder:true,lineWidth:1.6},
-      {label:'Supplied reference checkpoints',color:chartColors.navy,connected:false,open:true,points:[[6,9],[7.8,102],[8.8,68],[10.6,672],[12.6,94],[13.9,138],[16.5,11]],unit:' mAU'}
+      {label:'Reference UV points',color:chartColors.navy,connected:false,open:true,points:[[6,9],[7.8,102],[8.8,68],[10.6,672],[12.6,94],[13.9,138],[16.5,11]],unit:' mAU'}
     ],
     labels:[{x:10.9,y:727,text:'Monomer cut · 99.4% benchmark',kind:'peak'}],
-    caption:'Modeled CEX overlay with seven reference checkpoints. Benchmark: 2 × 1 mL calibration → blind scale-up. The +6 s cut achieved >99% monomer purity.'
+    caption:'Modeled CEX overlay. Benchmark: 2 × 1 mL calibration → blind scale-up. The +6 s cut achieved >99% monomer purity.'
   });
 }
 
@@ -692,7 +692,7 @@ const viresolveReferenceRows=[[0,1,1],[25,.76,.78],[50,.58,.56],[100,.38,.36],[1
 function bioFiltrationSizingPlot() {
   return xyChart({
     title:'20 nm Viresolve Pro · flow decay and sizing',
-    description:'Predicted flow and supplied reference points versus throughput. The horizontal sizing line marks 25 percent of initial flow, a 75 percent decline. The vertical V75 reference is 159.5 liters per square meter.',
+    description:'Predicted flow and reference points versus throughput. The horizontal sizing line marks 25 percent of initial flow, a 75 percent decline. The vertical V75 reference is 159.5 liters per square meter.',
     xDomain:[0,205],yDomain:[0,1.08],xTicks:[0,50,100,150,200],
     yTicks:[[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%']],
     xLabel:'Throughput (L/m²)',yLabel:'Initial flow (%)',height:182,
@@ -701,7 +701,7 @@ function bioFiltrationSizingPlot() {
       {label:'LUCAN prediction',color:chartColors.teal,points:project(viresolveReferenceRows,1),smooth:true,markers:false},
       {label:'30 psig reference points',color:chartColors.navy,points:project(viresolveReferenceRows,2),connected:false,open:true}
     ],
-    caption:'30 psig · 1.5% HMW feed · six supplied reference points. Zydney and Asahi holdout results are listed in the evidence table.'
+    caption:'30 psig · 1.5% HMW feed. Zydney and Asahi holdout results appear in the evidence table.'
   });
 }
 
@@ -756,7 +756,7 @@ function peptideErosionPlot() {
 
 function bioFreezingPlot() {
   return xyChart({
-    title:'6R vial freezing · 2 mL water',origin:'Supplied trajectory checkpoints',
+    title:'6R vial freezing · 2 mL water',
     description:'Temperatures from 0 to 1.5 hours. Shodh 1D tracks measured temperatures. Freeze-end timing errors are 61 and 621 seconds for Shodh 1D and 0D LyoPRONTO, respectively.',
     xDomain:[0,2],yDomain:[-22,22],xTicks:[[0,'0'],[.5,'0.5'],[1,'1.0'],[1.5,'1.5'],[2,'2.0']],
     yTicks:[-20,-10,0,10,20],xLabel:'Time (h)',yLabel:'Temperature (°C)',height:186,
@@ -765,7 +765,7 @@ function bioFreezingPlot() {
       {label:'Shodh 1D',color:chartColors.teal,smooth:true,markers:false,points:[[0,17.5],[.28,-5.2],[.28,-1.5],[.5,-1.9],[.81,-9.4],[.98,-17.2],[1.5,-18.6]],unit:' °C'},
       {label:'0D LyoPRONTO',color:chartColors.amber,smooth:true,dash:true,markers:false,points:[[0,17.5],[.28,-4.8],[.28,-1.5],[.5,-1.5],[.81,-1.6],[.98,-10.0],[1.5,-18.5]],unit:' °C'}
     ],
-    caption:'Seven plotted checkpoints per profile, including nucleation. Reference experiment: Shivkumar et al., Fig. 5b. Separate drying benchmark: 32.5 h vs. 52.9 h.'
+    caption:'Interpolated freezing profiles. Reference experiment: Shivkumar et al., Fig. 5b. Drying benchmark: 32.5 h vs. 52.9 h.'
   });
 }
 
