@@ -230,6 +230,13 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .validation-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 16px}
 .validation-panel{min-width:0;border:1px solid var(--edge);border-radius:8px;padding:15px;background:#f8fbf9}
 .validation-panel h3+p{margin-top:9px;color:var(--muted);line-height:1.4}
+.validation-studies{display:grid;gap:10px;margin:12px 0 0;font-size:13px;line-height:1.4}
+.validation-studies div{border-top:1px solid var(--edge);padding-top:8px}
+.validation-studies dt{font-weight:700}
+.validation-studies dd{margin:3px 0 0}
+.validation-studies dd strong,.validation-studies dd span{display:block}
+.validation-studies dd span{color:var(--muted);margin-top:2px}
+.validation-studies+.section-cap{margin-top:14px}
 .closing-offers .validation-panel+.validation-panel{margin-top:12px}
 .crowd-rescue .evidence-layout{margin-top:13px}
 .crowd-rescue .figure{margin-top:0}
@@ -372,8 +379,9 @@ const slides = [
   {id:'filtration-ufdf',nav:'Bio · evidence',type:'bioFiltration',tag:'PRODUCT 01 · VALIDATION & BENCHMARKS',
     title:'Validated Across Critical Downstream Unit Operations',sub:'',
     wetLab:[
-      ['50 mL Capto S scale-up','Monomer purity, HMW and yield','Blind 50 mL ÄKTA + SEC-HPLC from 2 × 1 mL runs'],
-      ['24-vial lyo & virus filter','Cycle time, cake collapse and V₇₅','24-probe Schott 6R tray & Viresolve micro-filter']
+      ['1 mL → 50 mL Capto S + skid cut','Monomer purity, HMW and yield','Blind 50 mL ÄKTA + SEC-HPLC from 2 × 1 mL runs'],
+      ['20 nm Viresolve Pro sizing','V₇₅ capacity across 0.2–4.0% HMW','3.4 cm² micro-filter fouling series'],
+      ['Drug-product handoff · lyophilization','Cycle time and cake integrity','24-probe Schott 6R tray']
     ],
     header:['Unit operation','LUCAN-Bio benchmark','Evidence'],
     rows:[
@@ -394,7 +402,10 @@ const slides = [
     ]},
   {id:'crowd-validation',nav:'Crowd · evidence & UF/DF',type:'crowdValidation',tag:'PRODUCT 02 · VALIDATION & UF/DF HANDOFF',
     title:'Outperforms Sequence ML Zero-Shot—And Controls UF/DF pH Drift',sub:'',
-    wetLab:[['Blind formulation rescue','Rescues below 20 cP and 27G glide force','m-VROC viscosity + 27G Instron testing']],
+    wetLab:[
+      ['High-concentration packing (150 mg/mL)','Viscosity rescue and HMW','m-VROC and Uncle across mAbs, a bispecific and an Fc fusion'],
+      ['Live UF/DF (10 → 180 mg/mL)','Flux and Donnan pH','Benchtop KrosFlo TFF and inline micro-pH']
+    ],
     header:['Validation panel','LUCAN-Crowd','Comparator or ranking'],
     rows:[
       ['Blind FDA IgG1 (n = 15)','0.92 AUC (zero-shot)','0.84 DeepViscosity (trained)'],
@@ -404,7 +415,7 @@ const slides = [
     ]},
   {id:'adc',nav:'ADC · high-DAR conjugates',type:'adcCard',tag:'QUESTION 03 · PRODUCT 03 · LUCAN-ADC',
     title:'De-Risk DAR 8 Linker Clumping & HIC Cuts Before Containment Runs',sub:'',
-    wetLab:[['Shodh Surrogate Wet-Lab','DAR 0–8 HIC accuracy and DAR 8 viscosity with L-arginine','BSL-1 hydrophobic mimic']],
+    wetLab:[['Shodh Surrogate Wet-Lab','DAR 0–8 Phenyl HP HIC and DAR 8 post-conjugation UF/DF viscosity with L-arginine','BSL-1 hydrophobic mimic']],
     impact:[['+40% vs. +5%','MMAE vs. DXd at DAR 8'],['−41%','Cluster lifetime with L-Arg'],['32.5 h','Modeled ADC drying cycle']],
     header:['Task','LUCAN-ADC','Sequence-only comparator'],
     rows:[
@@ -466,6 +477,7 @@ const slides = [
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const e = escapeHtml;
 const withBreaks = str => str.split('|').map(e).join('<br>');
+const provisionalWetLab = {};
 function kpis(items) {
   return `<div class="kpis" style="--n:${items.length}">${items.map(([num,label]) => `<div class="kpi"><strong>${e(num)}</strong><span>${e(label)}</span></div>`).join('')}</div>`;
 }
@@ -473,9 +485,11 @@ function impactStrip(s) {
   return s.impact?`<div class="product-impact" aria-label="Product impact benchmarks">${kpis(s.impact)}</div>`:'';
 }
 function wetLabSection(s) {
+  const readouts=provisionalWetLab[s.id];
+  const rows=s.wetLab.map(([name,scope,setup],i)=>[name,readouts?.[i]??scope,setup]);
   return `<section class="prospective-evidence wet-lab" aria-label="Shodh Prospective Wet-Lab">
-    <h3>Shodh Prospective Wet-Lab</h3><p>Final raw CSVs pending.</p>
-    ${table(['Study','Readout','Run setup'],s.wetLab)}
+    <h3>Shodh Prospective Wet-Lab</h3><p>${readouts?'Provisional readouts · final instrument CSVs pending.':'Final raw CSVs pending.'}</p>
+    ${table(['Study','Readout','Run setup'],rows)}
   </section>`;
 }
 function table(headers, rows, isCase=false) {
@@ -941,7 +955,7 @@ function adcCard(s) {
     <div class="evidence-layout">
       <section class="measure xy-stack">${adcSweepPlot(214)}${adcHicPlot(180)}</section>
       <section class="score crowd-validation">${impactStrip(s)}${wetLabSection(s)}<h3>Conjugate benchmarks</h3>${table(s.header,s.rows)}
-        <p class="crowd-handoff"><b>OEB-5 Containment Savings</b> · Screens payload clumping, L-arginine rescue, and Phenyl HP HIC cuts digitally before booking cytotoxic isolator suites.</p>
+        <p class="crowd-handoff"><b>OEB-5 Containment Savings</b> · Screen payload clumping, L-arginine rescue, DAR 0–8 Phenyl HP HIC cuts, and post-conjugation UF/DF before booking cytotoxic isolator suites.</p>
       </section>
     </div>
   </article>`;
@@ -1016,7 +1030,7 @@ function bioPurification(s) {
 function bioFiltration(s) {
   return `<article class="slide crowd-split bio-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
-      <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}${bioFreezingPlot()}</div></section>
+      <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}<section aria-label="Drug-product handoff"><p class="section-cap">Drug-product handoff</p>${bioFreezingPlot()}</section></div></section>
       <section class="score crowd-validation">
         ${wetLabSection(s)}
         <h3>Experimental holdouts and solver benchmarks</h3>${table(s.header,s.rows)}
@@ -1024,16 +1038,23 @@ function bioFiltration(s) {
     </div></article>`;
 }
 function prospective(s) {
+  const crowd=slides.find(slide=>slide.id==='crowd-validation').wetLab;
+  const bio=slides.find(slide=>slide.id==='filtration-ufdf').wetLab;
   const assays=[
-    ['VAL-VISC','150 mg/mL strip-and-rescue','m-VROC and 27G glide force across biologic formats and buffer conditions.'],
-    ['VAL-SCALE','1 mL → 50 mL Capto S CEX','ÄKTA UV comparison and offline SEC-HPLC after two 1 mL calibration runs.'],
-    ['VAL-LYO','24-vial 6R tray drying','Edge and center thermocouple traces, drying endpoint, and cake integrity.']
+    {label:'VAL-PACK / UF/DF',title:'High-concentration packing & UF/DF',studies:crowd,results:provisionalWetLab['crowd-validation'],chart:provisionalCharts.viscosity},
+    {label:'VAL-SCALE',title:'Capto S scale-up & skid-adjusted cuts',studies:bio.slice(0,1),results:provisionalWetLab['filtration-ufdf']?.slice(0,1),chart:provisionalCharts.scale},
+    {label:'VAL-FILTER / LYO',title:'Virus filter sizing & drug-product handoff',studies:bio.slice(1),results:provisionalWetLab['filtration-ufdf']?.slice(1),chart:provisionalCharts.lyo}
   ];
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="custody">${lane('Blind custody','Validation protocol',['01 Minimal calibration','02 Timestamped SHA-256 lock','03 Blind lab execution','04 Unedited raw CSVs'],true)}</div>
-    <div class="validation-panels">${assays.map(([label,title,description])=>`<section class="validation-panel"><p class="section-cap">${e(label)}</p><h3>${e(title)}</h3><p>${e(description)}</p></section>`).join('')}</div>
+    <div class="validation-panels">${assays.map(({label,title,studies,results,chart})=>`<section class="validation-panel">
+      <p class="section-cap">${e(label)}</p><h3>${e(title)}</h3>
+      <dl class="validation-studies">${studies.map(([name,scope,setup],i)=>`<div><dt>${e(name)}</dt><dd><strong>${e(results?.[i]??scope)}</strong><span>${e(setup)}</span></dd></div>`).join('')}</dl>
+      ${chart?`<p class="section-cap">Simulated readouts</p>${chart()}`:''}
+    </section>`).join('')}</div>
   </article>`;
 }
+const provisionalCharts = {};
 function deployment(s) {
   const cards=[
     ['Zero Historical Fine-Tuning','Run physics with structural inputs and minimal calibration. No historical training datasets are required.'],
