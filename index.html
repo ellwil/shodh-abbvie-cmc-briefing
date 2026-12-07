@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Confidential Shodh AI briefing on digital-first biologics manufacturing for AbbVie Biologics CMC.">
 <title>Shodh AI × AbbVie · Digital-First Manufacturing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&amp;display=swap" referrerpolicy="no-referrer">
 <style>
 :root{color-scheme:light;--ink:#112935;--muted:#4d656c;--teal:#006a5e;--mint:#73d8c2;--dark:#081d28;--paper:#fdfefd;--edge:#d9e6e2;--wash:#edf6f3;--bg:#edf3f1;--red:#a7544b;font-family:"Aptos","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
@@ -275,21 +276,77 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .sample i{width:9px;height:9px;border-radius:50%;background:#40606b}
 .sample small{font-size:11px;color:#536c68}
 .sample.after{color:#007565}.sample.after i{background:#007565}.sample.after small{color:#007565}
+/* Shodh AI deck design tokens and responsive briefing frame. */
+:root{--ink:#0B1054;--muted:#35436B;--teal:#1A579D;--paper:#F5F8FD;--edge:#B8CEE6;--wash:#EAF2FD;--bg:#8fb6df;--lab:#006a5e;--lab-wash:#e6f3ef;font-family:Syne,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 22% 12%,#cce1f4,transparent 57%),radial-gradient(ellipse at 86% 100%,#4c7eb9,transparent 60%),linear-gradient(122deg,#92b8dc,#a9c9e7 50%,#5f92c5)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--teal)}
+.shell{padding:clamp(10px,1.75vw,22px);max-width:1440px}
+.briefing-frame{border-radius:27px;background:var(--paper);padding-inline:clamp(16px,2.74vw,35px);box-shadow:0 12px 42px #0b105420}
+.top{height:auto;min-height:58px;padding:10px 0;background:transparent;color:var(--ink);border-bottom:1px solid var(--edge)}
+.identity{font-size:21px;font-weight:700;letter-spacing:0}
+.identity .divider{background:var(--edge)}
+.identity .brief,.confidential{color:var(--teal)}
+.top button,.nav button,.dialog .close{color:var(--teal);border-color:var(--edge);background:var(--paper)}
+.top button:hover,.top button[aria-expanded=true],.nav button:hover:not(:disabled),.contents button[aria-current=page],.contents button:hover{background:var(--wash)}
+.deck{border:0;border-radius:0;box-shadow:none;min-height:min(620px,calc(100svh - 180px))}
+.slide{padding-inline:0}
+.slide h2,.crowd-split h2{font-size:clamp(28px,3.15vw,42px);line-height:1.1;letter-spacing:-.035em;text-wrap:wrap}
+.slide h3{line-height:1.2;letter-spacing:-.02em}
+.eyebrow{letter-spacing:.065em;font-size:13px}
+.eyebrow::before{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:18px clamp(18px,3vw,38px);min-height:inherit;background:var(--paper);color:var(--ink);padding-block:clamp(25px,3vw,43px) 25px}
+.hero::after{content:none}
+.hero .eyebrow,.hero-foot,.hero-foot b{color:var(--teal)}
+.hero h1{font-size:clamp(32px,3.55vw,49px);line-height:1.07;letter-spacing:-.035em;margin:0;text-wrap:wrap}
+.hero .cover-sub{font-size:clamp(16px,1.48vw,20px);line-height:1.38;color:var(--muted);margin-top:18px}
+.hero-img{position:static;z-index:auto;display:block;width:100%;height:auto;aspect-ratio:479/430;object-fit:cover;border-radius:22px;opacity:1}
+.hero-foot{grid-column:1/-1;padding-top:0}
+.evidence-layout,.case-layout{gap:clamp(18px,2vw,24px)}
+.score,.engineering{padding-left:clamp(18px,2vw,24px)}
+.mission-rows li,.validation-panel,.scenario,.lane,.xy-chart{background:var(--wash);border-radius:14px}
+.xy-chart{background:#fff;border-radius:9px;font-family:Arial,sans-serif}
+.xy-chart .xy-grid{stroke:#dbe7f4}
+.xy-chart .xy-axis{stroke:var(--edge)}
+.lane-label,.kpi+.kpi{border-color:var(--edge)}
+.lane.active,.studio-head,thead th,.nav .next{background:var(--ink);border-color:var(--ink);color:#fff}
+.lane.active .lane-label{border-color:#617fb5}
+.active .lane-label span,.studio-head span{color:#d2e4fb}
+.kpis,.bio-step,.studio-modes div{border-radius:14px}
+.score tbody tr:first-child,.crowd-validation tbody tr:first-child{background:var(--wash)}
+tbody tr:nth-child(even){background:var(--paper)}
+tbody td:nth-child(2){color:var(--ink)}
+.wet-lab{border-color:var(--lab);background:var(--lab-wash);color:var(--lab)}
+.wet-lab thead th{background:var(--lab)}
+.wet-lab tbody td:nth-child(2){color:var(--lab)}
+.nav{min-height:59px;border-top:1px solid var(--edge);background:var(--paper)}
+.nav-controls{display:flex;gap:6px}
+.nav-count{justify-content:flex-end;color:var(--teal)}
+.nav progress,.nav progress::-webkit-progress-bar{background:var(--edge)}
+.nav progress::-webkit-progress-value{background:var(--teal)}
+.nav progress::-moz-progress-bar{background:var(--teal)}
+.nav .next:hover:not(:disabled){background:var(--teal)}
+.footer-site{font-size:14px;font-weight:700;text-decoration:none}
+.dialog{background:var(--paper);border-color:var(--edge)}
+.dialog::backdrop{background:#0b105480}
+@media(max-width:760px){.briefing-frame{border-radius:18px}.top{min-height:52px}.identity{font-size:17px}.hero{grid-template-columns:1fr;grid-template-rows:auto;gap:17px}.hero-img{aspect-ratio:16/10}.hero h1{font-size:clamp(28px,7vw,42px)}.deck{min-height:0}.score,.engineering{padding-left:0}.nav progress{display:none}.footer-site{font-size:12px}}
+@media print{body{background:white}.briefing-frame{padding:0;box-shadow:none}}
 </style>
 </head>
 <body>
+<main class="shell">
+<div class="briefing-frame">
 <header class="top">
-  <div class="identity"><span class="mark" aria-hidden="true">✦</span><span>SHODH AI</span><span class="divider" aria-hidden="true"></span><span class="brief">AbbVie Biologics CMC</span></div>
+  <div class="identity"><span>Shodh AI</span><span class="divider" aria-hidden="true"></span><span class="brief">AbbVie Biologics CMC</span></div>
   <div class="top-right"><span class="confidential">Confidential</span><button id="contents" type="button" aria-haspopup="dialog" aria-expanded="false">Contents</button><button id="fullscreen" type="button">Full screen</button></div>
 </header>
-<main class="shell">
   <div id="deck" class="deck" aria-label="AbbVie CMC briefing"></div>
   <nav class="nav" aria-label="Slide controls">
-    <div><button id="prev" type="button">Previous</button></div>
-    <div class="nav-count"><span id="counter" aria-live="polite"></span><progress id="progress" aria-label="Presentation progress"></progress></div>
-    <div class="right"><button id="next" class="next" type="button">Next slide</button></div>
+    <div><a class="footer-site" href="https://www.shodh.ai/" target="_blank" rel="noopener noreferrer">www.shodh.ai</a></div>
+    <div class="nav-controls"><button id="prev" type="button">Previous</button><button id="next" class="next" type="button">Next slide</button></div>
+    <div class="nav-count"><progress id="progress" aria-label="Presentation progress"></progress><span id="counter" aria-live="polite"></span></div>
   </nav>
   <noscript>This presentation needs JavaScript to move between slides.</noscript>
+</div>
 </main>
 <dialog id="contents-panel" class="dialog" aria-labelledby="contents-title">
   <div class="dialog-header"><h2 id="contents-title">Briefing contents</h2><button class="close" type="button">Close</button></div>
@@ -828,10 +885,12 @@ const casePlots = {
 const slideHeading = s => `<p class="eyebrow">${e(s.tag)}</p><h2 id="slide-title" tabindex="-1">${e(s.title)}</h2>${s.sub?`<p class="dek">${e(s.sub)}</p>`:''}`;
 const notes = body => `<details class="notes"><summary>Evidence and sources</summary><p>${body}</p></details>`;
 const cover = () => `<article class="slide hero" aria-labelledby="slide-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Shodh AI × AbbVie Biologics CMC</p>
+    <h1 id="slide-title" tabindex="-1">Digital-First Manufacturing for High-Concentration Biologics, Multi-Specifics &amp; ADCs</h1>
+    <p class="cover-sub">LUCAN is a physics-pretrained and end-to-end differentiable world model that connects 3D molecular structure to commercial downstream scale-up.</p>
+  </div>
   <img class="hero-img" alt="Scientific wireframe of an antibody, a chromatography column and a vial" src="${coverArt}">
-  <p class="eyebrow">Shodh AI × AbbVie Biologics CMC</p>
-  <h1 id="slide-title" tabindex="-1">Digital-First Manufacturing for High-Concentration Biologics, Multi-Specifics &amp; ADCs</h1>
-  <p class="cover-sub">Physics-pretrained AI connecting 3D molecular structure directly to commercial downstream scale-up.</p>
   <p class="hero-foot"><b>Q1 Early Access Technical Briefing</b> · Confidential</p>
 </article>`;
 const missionRows = [
@@ -860,7 +919,7 @@ function lane(title,sub,steps,active=false) {
 const workflow = () => `<article class="slide workflow" aria-labelledby="slide-title">
   <p class="eyebrow">Workflow Transformation</p><h2 id="slide-title" tabindex="-1">From Dozens of Wet-Lab Trials to Digital QbD Design Spaces</h2>
   <div class="lanes">${lane('Complex biologics today','4–9 months',['Rough sequence screen','20–30 lab runs','Siloed 0D tools','Scale-up rework'])}
-  ${lane('With Shodh LUCAN','Days',['Zero-shot 3D physics','1–2 small runs','40+ virtual sensors','Validated design space'],true)}</div>
+  ${lane('With the LUCAN world model','Days',['Zero-shot 3D physics','1–2 small runs','40+ virtual sensors','Validated design space'],true)}</div>
   <p class="section-cap">Early-access performance targets</p>
   ${kpis([['80% fewer','Formulation runs'],['2 small runs','Column scale-up'],['14–39% shorter','Freeze-drying cycles']])}
 </article>`;
