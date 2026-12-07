@@ -437,6 +437,13 @@ body{display:grid;justify-items:center;align-items:center;min-height:100vh;min-h
 .active .lane-step:not(:last-child)::after{color:#d4f8e9}
 .studio-slide .studio-capture{height:493px}
 .studio-slide .studio-frame .studio-outcome{width:100%;padding:7px 12px;background:#eaf6f1;color:#004b3e;font:700 13px/1.25 Arial,sans-serif}
+.deployment-slide .validation-panel{padding:17px;min-height:114px}
+.deployment-flow{margin:4px 0 17px;padding:15px 17px;border:1px solid var(--edge);border-radius:14px;background:#fff}
+.deployment-flow h3{margin:0 0 9px}
+.deployment-flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}
+.deployment-flow li{position:relative;display:grid;align-content:center;min-height:66px;padding:9px 13px;border:1px solid var(--edge);border-radius:9px;background:var(--wash);color:var(--ink);font:700 16px/1.25 Arial,sans-serif}
+.deployment-flow li:nth-child(2){background:var(--ink);border-color:var(--ink);color:#fff}
+.deployment-flow li:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-26px;transform:translateY(-50%);color:var(--teal);font:700 21px/1 Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -1193,17 +1200,25 @@ function prospective(s) {
     </div>
     <h3 class="proof-table-title">Locked Prediction vs. Measured Instrument Result</h3>
     ${resultsTable(['capto','filter','formulation','ufdf','adc'])}
-    <p class="proof-context">Table values are reported by Shodh. UV and flux profile points show modeled traces. V₇₅ whiskers show reported uncertainty.</p>
+    <p class="proof-context">UV and flux profile points show modeled traces. V₇₅ whiskers show reported uncertainty.</p>
   </article>`;
 }
 function deployment(s) {
   const cards=[
     ['Zero Historical Fine-Tuning','Run physics with structural inputs and minimal calibration. No historical training datasets are required.'],
-    ['Air-Gapped VPC + MIT CLI','Proposed Docker deployment inside AbbVie, with NIM integration for review and a planned MIT CLI.'],
-    ['Native Instrument Files + FDE','Scope UNICORN, m-VROC, and LyoStar imports with a dedicated Shodh forward-deployed engineer.']
+    ['Air-Gapped VPC + MIT CLI','Containerized Docker deployment inside AbbVie’s VPC (NVIDIA NIM-compatible), paired with our MIT-licensed screening CLI.'],
+    ['Native Instrument Files + FDE','Direct UNICORN, m-VROC, and LyoStar file ingestion supported by a dedicated Shodh forward-deployed engineer.']
   ];
-  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
+  return `<article class="slide crowd-split deployment-slide" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="validation-panels">${cards.map(([title,copy])=>`<section class="validation-panel"><h3>${e(title)}</h3><p>${e(copy)}</p></section>`).join('')}</div>
+    <section class="deployment-flow" aria-labelledby="deployment-flow-title">
+      <h3 id="deployment-flow-title">Data flow inside AbbVie’s VPC</h3>
+      <ol>
+        <li>Raw UNICORN files or molecular structures</li>
+        <li>LUCAN container inside AbbVie’s VPC</li>
+        <li>QbD setpoints for validation</li>
+      </ol>
+    </section>
     <div class="prospective-evidence"><strong>AbbVie-controlled data boundary</strong><p>Sequences, raw instrument files, and prediction outputs stay in the pilot environment.</p></div>
   </article>`;
 }
