@@ -209,6 +209,12 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .bio-step{display:grid;place-items:center;width:32px;height:30px;border-radius:5px;background:var(--wash);color:var(--teal);font-size:12px;font-weight:750}
 .bio-split .crowd-validation th:first-child{width:30%}
 .bio-split .crowd-validation th:nth-child(2){width:38%}
+.product-impact{margin-top:20px}
+.product-impact .kpi strong{font-size:clamp(20px,2.6vw,35px);white-space:normal}
+.crowd-split .xy-caption{font-size:9pt}
+.prospective-evidence{border:1px solid var(--teal);border-left-width:3px;border-radius:6px;background:var(--wash);padding:10px 12px;margin:0 0 14px;color:var(--teal);font-size:14px;line-height:1.35}
+.prospective-evidence p{margin-top:3px;color:var(--muted);font-size:12px}
+@media(max-width:580px){.product-impact .kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.product-impact .kpi:nth-child(odd){border-left:0}}
 
 .case-context p{font-size:inherit}
 .case-facts{display:grid;gap:5px;margin:8px 0 0;font-size:13px;line-height:1.36}
@@ -256,20 +262,21 @@ const slides = [
     id:'crowd',nav:'5A · Crowd use cases',type:'crowdUses',tag:'PRODUCT 01 · LUCAN-CROWD',
     title:'From 50 Discovery Candidates to a 150+ mg/mL Syringe-Ready & TFF-Ready Formulation',
     sub:'Three uses from discovery lead selection through downstream concentration.',
+    impact:[['0.92','Blind FDA IgG1 AUC'],['−51% to −63%','Modeled buffer viscosity drop'],['Seconds','vs. 2-day MD benchmark'],['0.87 / 0.93','Shelf-life AUC']],
     uses:[
-      ['Pre-lock lead triage','Screen 50 Boltz-2 mAbs, bispecifics or Fc fusions in seconds from Open CLI to Studio. Flag viscosity above 20 cP and aggregation risk, or prioritize 1–2 surface mutations for follow-up.'],
-      ['Multi-parameter formulation rescue','Screen pH, salt and excipients together to lower viscosity while managing aggregation and chemical stability.'],
-      ['TFF concentration and Donnan guardrail','Estimate flux loss and pH or ion drift as the process concentrates the antibody from 10 to 200 mg/mL.']
+      ['Pre-lock lead triage','Screen 50 Boltz-2 antibodies, bispecifics or Fc fusions in seconds. Flag viscosity above 20 cP and aggregation risk.'],
+      ['Multi-parameter formulation rescue','Screen pH, salts and excipients to lower viscosity while protecting stability.'],
+      ['TFF concentration and Donnan guardrail','Forecast flux loss and Donnan pH drift from 10 to 200 mg/mL.']
     ]
   },
   {
     id:'crowd-validation',nav:'5B · Crowd validation & TFF',type:'crowdValidation',tag:'PRODUCT 01 · LUCAN-CROWD VALIDATION',
     title:'Outperforms Trained Sequence ML Zero-Shot—and Connects Directly to TFF Ultrafiltration',
     sub:'The formulation screen informs flux and pH limits for downstream purification.',
-    header:['Manufacturability task','Shodh LUCAN-Crowd','Existing tools'],
+    header:['Manufacturability task','Shodh LUCAN-Crowd','Benchmark source & comparator'],
     rows:[
       ['Blind FDA clinical IgG1 (n = 15)','0.92 AUC for >20 cP risk','0.84 DeepViscosity, trained · 0.60 DeepSP'],
-      ['Blind multi-isotype panel (n = 21)','0.86 AUC · seconds per molecule','0.68 mAb / 0.84 Fv · 100 ns MD, days per mAb'],
+      ['Blind multi-isotype panel (n = 21)','0.86 AUC · seconds per molecule','100-ns all-atom MD: 0.68 mAb / 0.84 Fv · days per mAb'],
       ['38-mutant viscosity ranking','+0.81 correlation · 0.90 AUC','+0.73 ESM-2 · +0.63 DeepViscosity'],
       ['Buffer rescue and chemical shelf life','9/9 rescues · 0.87 / 0.93 stability AUC','0% buffer sensitivity for the sequence-only comparator'],
       ['Modalities covered','mAbs · bispecifics · Fc fusions','VH/VL Fv only · Enbrel unsupported in the comparison']
@@ -278,28 +285,29 @@ const slides = [
   {
     id:'chromatography',nav:'6A · Bio chromatography & skid scale-up',type:'bioPurification',
     tag:'PRODUCT 02 · LUCAN-BIO',
-    title:'End-to-End Downstream Scale-Up From Minimal Bench Runs',
-    sub:'From a 3D resin screen to skid-aware fraction cuts.',
+    title:'From Minimal Bench Runs to Commercial Manufacturing',
+    sub:'Predict purification, filtration, concentration, and freeze-drying outcomes from minimal experimental data.',
+    impact:[['2 × 1 mL','Calibration runs'],['118×','Scale-up benchmark'],['99.4%','Purity & recovery'],['14–39%','Drying cycle reduction']],
     uses:[
-      ["Multi-Species Polishing (CEX / HIC + 3D Skids)","Screen resins from 3D structure, then upload two 1 mL UNICORN runs to resolve monomer, HMW aggregates, and acidic and basic variants. Model pipe and valve hold-up to target >99% purity."],
-      ["20 nm Virus Filtration Sizing (Viresolve / Planova)","Use one 3.4 cm² micro-filter run to calibrate the model. Predict when aggregates will block pores so teams can avoid mid-batch stalls and $35K+ in capsule oversizing."],
-      ["High-Concentration UF/DF Control (20 → 200 mg/mL)","Forecast osmotic back-pressure and pre-adjust the diafiltration buffer to hit the target drug substance pH. The pressure benchmark reached 6.7 bar at 550 mg/mL."],
-      ["Commercial Freeze-Drying (Lyophilization)","Reconstruct 3D tray temperatures from 1–2 probes. Target a 14%–39% reduction in 53–96 h cycles while keeping vial bases below the cake-collapse limit."]
+      ['Multi-Species Chromatography','Predict impurity separation and commercial-scale fraction cuts from two 1 mL calibration runs.'],
+      ['Virus Filtration','Predict membrane fouling, throughput, and required filter area from a single micro-filter run.'],
+      ['High-Concentration UF/DF','Forecast osmotic back-pressure and pre-offset Donnan pH drift before high-concentration processing.'],
+      ['Commercial Freeze-Drying','Reconstruct 3D vial temperatures and compress drying cycles within strict cake-collapse limits.']
     ]
   },
   {
     id:'filtration-ufdf',nav:'6B · Bio filtration & freeze-drying',type:'bioFiltration',
     tag:'PRODUCT 02 · LUCAN-BIO VALIDATION',
-    title:'Right-Size $100K Virus Filters & Shorten Freeze-Drying Cycles',
-    sub:'Bench-scale flow decay informs filter sizing. Vial temperature informs the drying schedule.',
-    header:['Downstream task','Shodh LUCAN-Bio','Current industry practice'],
+    title:'Validated Across Critical Downstream Unit Operations',
+    sub:'Blind experimental holdouts, prospective lab validation, and physics-solver benchmarks.',
+    header:['Downstream task','Shodh LUCAN-Bio','Validation Evidence & Source'],
     rows:[
-      ['80-mAb blind resin screen','HAC +0.62 · SMAC +0.59 · HIC +0.58','Blind 96-well RoboColumn screening'],
-      ['5-isoform IgG1 CEX scale-up','Within 2.6% on a blind elution gradient','6–12+ GoSilico or design-of-experiment runs'],
-      ['118× overloaded scale-up','99.4% purity and recovery from two pulses','98.5% purity, below the 99% spec'],
-      ['20 nm virus filtration','Viresolve error 6.7%–9.8% · Planova 0.7%','Example: 2× sizing margin adds $35K per batch'],
-      ['6R freezing and drying','+61 s freeze-end error · 32.5 h modeled drying','+621 s 0D freeze-end error · 52.9 h published cycle'],
-      ['3D skid piping and UF/DF','Within 0.1%–1.9% of OpenFOAM · 6.7 bar at 550 mg/mL','Separate skid and concentration models']
+      ['Resin screening','HAC +0.62 · SMAC +0.59 · HIC +0.58','Sealed blind 80-mAb holdout from Ginkgo GDPa1'],
+      ['CEX scale-up','Within 2.6% retention time (0.68 min)','Blind steep-gradient holdout (Steinebach, ETH)'],
+      ['Overloaded chromatography','99.4% purity & recovery · 10.6% Katti curve error','118× scale-up and separate Katti 58-point blind holdout'],
+      ['20 nm virus filtration','6.7–9.8% Viresolve · 0.7% Planova','Blind experimental holdouts (Zydney / Asahi)'],
+      ['6R freezing & lyo drying','−56% freezing error · 32.5 h vs. 52.9 h cycle','Published 6R thermocouple and 113-vial benchmarks'],
+      ['3D skid hydraulics','0.1–1.9% flow/loss deviation · 0.03% RTD','Blind 3D CAD comparison vs. OpenFOAM']
     ]
   },
   {
@@ -307,10 +315,11 @@ const slides = [
     title:'De-Risk High-DAR (DAR 8) Payloads & HIC Purification Before Containment Runs',
     sub:'Three uses from linker-payload selection through conjugate purification and freeze-drying.',
     left:'adcSweep',heading:'What LUCAN-ADC does',
+    impact:[['+40%','MMAE viscosity at DAR 8'],['+5%','DXd viscosity at DAR 8'],['−41%','Cluster bond lifetime with L-Arg'],['−39%','Modeled drying cycle']],
     uses:[
-      ['Payload-linker clumping triage (DAR 0 → 8)','Compare how hydrophobic MMAE and hydrophilic DXd payloads affect clustering and relative viscosity at 150 mg/mL before cytotoxic containment runs.'],
-      ['Conjugate formulation rescue','Screen pH and excipients such as L-arginine and sucrose for lower clustering, with linker cleavage and deconjugation as stability constraints.'],
-      ['DAR-resolved HIC and freeze-drying handoff','Predict fraction cuts for DAR 0, 2, 4, 6 and 8. Pass purified pool properties into the lyophilization model to assess cake-collapse risk.']
+      ['Payload-linker clumping triage (DAR 0 → 8)','Compare MMAE and DXd clustering and relative viscosity at 150 mg/mL before containment runs.'],
+      ['Conjugate formulation rescue','Screen pH and excipients for lower clustering while accounting for linker stability.'],
+      ['DAR-resolved HIC and freeze-drying handoff','Predict DAR-specific HIC cuts and use purified pool properties to assess cake-collapse risk.']
     ]
   },
   {
@@ -318,12 +327,12 @@ const slides = [
     title:'Separates MMAE vs. DXd Physics—And Resolves Discrete DAR Peaks on HIC',
     sub:'Five conjugate loadings, with a modeled collection window for DAR 4.',
     left:'adcHic',heading:'Conjugate & multi-format benchmarks',
-    header:['Conjugate / modality task','Shodh LUCAN-ADC','Sequence-only ML'],
+    header:['Conjugate / modality task','Shodh LUCAN-ADC','Benchmark source & comparator'],
     rows:[
-      ['DAR 0–8 linker chemistry (20 cells)','MMAE +40% vs. DXd +5%','No payload input in the sequence-only comparator'],
-      ['DAR 8 excipient rescue','+150 mM L-arginine cut cluster bond lifetime by 41%','No buffer or excipient inputs'],
-      ['Multi-format clinical ranking','Xolair → Hemlibra (bispecific) → Enbrel → Humira','VH/VL-only comparator lacks Fc-fusion support'],
-      ['Coupled ADC freeze-drying','32.5 h vs. 52.9 h (−39%) · 0.95% modeled moisture','Separate freeze-drying workflow']
+      ['DAR 0–8 linker chemistry (20 cells)','MMAE +40% vs. DXd +5%','Shodh receipt 13cf1969 · sequence-only comparator has no payload input'],
+      ['DAR 8 excipient rescue','+150 mM L-arginine cut cluster bond lifetime by 41%','Shodh receipt 13cf1969 · sequence-only comparator has no excipient input'],
+      ['Multi-format clinical ranking','Xolair → Hemlibra (bispecific) → Enbrel → Humira','Shodh zero-shot panel · VH/VL-only comparator lacks Fc-fusion support'],
+      ['Coupled ADC freeze-drying','32.5 h vs. 52.9 h (−39%) · 0.95% modeled moisture','3M-LYO model vs. published drying cycle']
     ],
     notes:'DAR and multi-format rankings are supplied repository benchmarks. The HIC profile illustrates peak order and a representative cut. The drying cycle is a separate modeled benchmark.'
   },
@@ -394,7 +403,7 @@ const slides = [
       ['Filter and 24-vial tray example','7.9% V₇₅ error · 1.3 K tray RMSE|46.0 h to 32.8 h (−29%)|0 collapsed vials · 0.82% moisture','Physical validation example'],
       ['Blind 20 nm virus filtration','Viresolve 6.7%–9.8% (3/3 <10%)|Planova 20N 0.66% · Pegasus 7.45%','V₇₅ throughput benchmark'],
       ['6R freezing & 3M-LYO drying','−56% water / −25% mannitol error|32.5 h vs. 52.9 h (−38.6%)','0D freezing comparator|Published drying cycle'],
-      ['High-conc UF/DF & 3D skids','Π(c) to 6.70 bar at 550 g/L|0.10%–1.92% vs. blind OpenFOAM','OpenFOAM skid benchmark']
+      ['3D skid hydraulics','0.10%–1.92% deviation · 0.03% RTD','Blind OpenFOAM skid benchmark']
     ],
     bullets:[['6R water freezing error','1.89 K RMSE for Shodh 1D vs. 4.29 K for 0D LyoPRONTO.'],['Model timing','The 1D model estimates freeze-end within 61 s. LyoPRONTO lags by 621 s.']],
     notes:'The first scorecard row contains supplied example results. The modeled drying cycle and the water-vial freezing test are separate comparisons.'
@@ -431,6 +440,9 @@ const e = escapeHtml;
 const withBreaks = str => str.split('|').map(e).join('<br>');
 function kpis(items) {
   return `<div class="kpis" style="--n:${items.length}">${items.map(([num,label]) => `<div class="kpi"><strong>${e(num)}</strong><span>${e(label)}</span></div>`).join('')}</div>`;
+}
+function impactStrip(s) {
+  return s.impact?`<div class="product-impact" aria-label="Product impact benchmarks">${kpis(s.impact)}</div>`:'';
 }
 function table(headers, rows, isCase=false) {
   return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th scope="col">${e(x)}</th>`).join('')}</tr></thead><tbody>${
@@ -624,7 +636,8 @@ function sweetSpotPlot() {
       {label:'LUCAN formulation viscosity',color:chartColors.teal,smooth:true,markers:false,points:project(conditions,2)},
       {label:'Unoptimized cluster risk',color:'#ab6866',axis:'right',dash:true,smooth:true,markers:false,points:project(conditions,3)},
       {label:'LUCAN formulation cluster risk',color:'#438d7d',axis:'right',dash:true,smooth:true,markers:false,points:project(conditions,4)}
-    ]
+    ],
+    caption:'Eight modeled pH conditions at 150 mg/mL. Blind IgG1 and buffer-rescue results are listed on the validation slide.'
   });
 }
 
@@ -641,7 +654,7 @@ function tffDonnanPlot() {
       {label:'Uncompensated pH',color:chartColors.red,axis:'right',dash:true,points:sampledProfile(10,200,201,c=>5.5+.45*progress(c)**1.75),markers:false},
       {label:'Pre-adjusted buffer pH',color:chartColors.teal,axis:'right',dash:true,points:[[10,5.5],[200,5.5]],markers:false}
     ],
-    caption:'Flux and pH curves are modeled for the example formulation.'
+    caption:'Modeled UF/DF concentration sweep, 10–200 mg/mL, at pH 5.5 target. The holdouts in the table evaluate formulation performance.'
   });
 }
 
@@ -665,7 +678,7 @@ function adcSweepPlot() {
       {x:7.75,y:2.64,text:'+150 mM L-arginine',anchor:'end'},
       {x:7.75,y:2.49,text:'2.61 → 2.28 · τᵦ −41%',anchor:'end'}
     ],
-    caption:'MMAE rises 40% across the DAR sweep. DXd ends 5% above baseline. Shading shows relative viscosity within this comparison.'
+    caption:'Shodh receipt 13cf1969 · 20 simulation cells at 150 mg/mL. Dots mark simulation outputs at five tested DAR levels.'
   });
 }
 
@@ -687,7 +700,7 @@ function adcHicPlot() {
       {label:'Decreasing salt gradient',color:'#75818d',axis:'right',dash:true,points:[[0,.93],[1,.93],[9,.14],[10,.14]],markers:false}
     ],
     labels:peaks.map(([dar,x,height])=>({x,y:height+14,text:`DAR ${dar}`,kind:'peak',color:dar===4?chartColors.teal:chartColors.navy})),
-    caption:'The green window collects DAR 4. Rose windows exclude DAR 0 and DAR 8. CV and UV coordinates are representative.'
+    caption:'Modeled Phenyl Sepharose profile · five DAR fractions. Green collects DAR 4, with DAR 0 and DAR 8 excluded.'
   });
 }
 
@@ -705,10 +718,11 @@ function bioPurificationPlot() {
       {...navy,label:'Large-scale reference trace'},
       {...emerald,label:'LUCAN prediction · 2 × 1 mL calibration'},
       {label:'Acidic variant',color:chartColors.amber,points:acid,markers:false,fillUnder:true,lineWidth:1.6},
-      {label:'HMW aggregates + basic variants',color:chartColors.red,points:tail,markers:false,fillUnder:true,lineWidth:1.6}
+      {label:'HMW aggregates + basic variants',color:chartColors.red,points:tail,markers:false,fillUnder:true,lineWidth:1.6},
+      {label:'Supplied reference checkpoints',color:chartColors.navy,connected:false,open:true,points:[[6,9],[7.8,102],[8.8,68],[10.6,672],[12.6,94],[13.9,138],[16.5,11]],unit:' mAU'}
     ],
     labels:[{x:10.9,y:727,text:'Monomer cut · 99.4% benchmark',kind:'peak'}],
-    caption:'Shaded window shows the +6 s skid-adjusted fraction cut achieving >99% monomer purity.'
+    caption:'Modeled CEX overlay with seven reference checkpoints. Benchmark: 2 × 1 mL calibration → blind scale-up. The +6 s cut achieved >99% monomer purity.'
   });
 }
 
@@ -725,7 +739,8 @@ function bioFiltrationSizingPlot() {
     data:[
       {label:'LUCAN prediction',color:chartColors.teal,points:project(viresolveExampleRows,1),smooth:true,markers:false},
       {label:'30 psig reference points',color:chartColors.navy,points:project(viresolveExampleRows,2),connected:false,open:true}
-    ]
+    ],
+    caption:'30 psig · 1.5% HMW feed · six supplied reference points. Zydney and Asahi holdout results are listed in the evidence table.'
   });
 }
 
@@ -780,16 +795,16 @@ function peptideErosionPlot() {
 
 function bioFreezingPlot() {
   return xyChart({
-    title:'6R vial freezing · 2 mL water',origin:'Figure 1 checkpoints',
+    title:'6R vial freezing · 2 mL water',origin:'Supplied trajectory checkpoints',
     description:'Temperatures from 0 to 1.5 hours. Shodh 1D tracks measured temperatures. Freeze-end timing errors are 61 and 621 seconds for Shodh 1D and 0D LyoPRONTO, respectively.',
     xDomain:[0,2],yDomain:[-22,22],xTicks:[[0,'0'],[.5,'0.5'],[1,'1.0'],[1.5,'1.5'],[2,'2.0']],
     yTicks:[-20,-10,0,10,20],xLabel:'Time (h)',yLabel:'Temperature (°C)',height:186,
     data:[
       {label:'Measured thermocouple',color:chartColors.navy,smooth:true,points:[[0,17.5],[.28,-5.8],[.28,-1.5],[.5,-2.1],[.81,-10.0],[.98,-17.8],[1.5,-19.8]],unit:' °C'},
-      {label:'Shodh 1D',color:chartColors.teal,smooth:true,open:true,points:[[0,17.5],[.28,-5.2],[.28,-1.5],[.5,-1.9],[.81,-9.4],[.98,-17.2],[1.5,-18.6]],unit:' °C'},
-      {label:'0D LyoPRONTO',color:chartColors.amber,smooth:true,dash:true,square:true,points:[[0,17.5],[.28,-4.8],[.28,-1.5],[.5,-1.5],[.81,-1.6],[.98,-10.0],[1.5,-18.5]],unit:' °C'}
+      {label:'Shodh 1D',color:chartColors.teal,smooth:true,markers:false,points:[[0,17.5],[.28,-5.2],[.28,-1.5],[.5,-1.9],[.81,-9.4],[.98,-17.2],[1.5,-18.6]],unit:' °C'},
+      {label:'0D LyoPRONTO',color:chartColors.amber,smooth:true,dash:true,markers:false,points:[[0,17.5],[.28,-4.8],[.28,-1.5],[.5,-1.5],[.81,-1.6],[.98,-10.0],[1.5,-18.5]],unit:' °C'}
     ],
-    caption:'Interpolated freezing profiles. Separate modeled lyophilization benchmark: 32.5 h vs. 52.9 h (−39%).'
+    caption:'Seven plotted checkpoints per profile, including nucleation. Reference experiment: Shivkumar et al., Fig. 5b. Separate drying benchmark: 32.5 h vs. 52.9 h.'
   });
 }
 const scientificFigures={adcSweep:adcSweepPlot,adcHic:adcHicPlot,peptidePrep:peptidePrepPlot,peptideErosion:peptideErosionPlot};
@@ -871,7 +886,7 @@ function productUses(s) {
         <ul class="crowd-use-list">${s.uses.map(([label,copy])=>`<li><strong>${e(label)}</strong><p>${e(copy)}</p></li>`).join('')}</ul>
       </section>
       <section class="score crowd-map">${scientificFigures[s.left]()}</section>
-    </div></article>`;
+    </div>${impactStrip(s)}</article>`;
 }
 function productValidation(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
@@ -915,7 +930,7 @@ function crowdUses(s) {
         </div>
         <p class="crowd-handoff"><b>Formulation targets</b> · &lt;15 cP · &lt;15 N pen force · two-year chemical shelf life</p>
       </section>
-    </div></article>`;
+    </div>${impactStrip(s)}</article>`;
 }
 function crowdValidation(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
@@ -936,14 +951,17 @@ function bioPurification(s) {
         <ol class="crowd-use-list bio-steps">${s.uses.map(([label,copy],i)=>`<li><span class="bio-step" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><strong>${e(label)}</strong><p>${e(copy)}</p></div></li>`).join('')}</ol>
       </section>
       <section class="score crowd-map">${bioPurificationPlot()}</section>
-    </div></article>`;
+    </div>${impactStrip(s)}</article>`;
 }
 
 function bioFiltration(s) {
   return `<article class="slide crowd-split bio-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
       <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}${bioFreezingPlot()}</div></section>
-      <section class="score crowd-validation"><h3>Downstream scorecard</h3>${table(s.header,s.rows)}</section>
+      <section class="score crowd-validation">
+        <aside class="prospective-evidence"><strong>Prospective In-House Physical Validation</strong><p>Reserved for Shodh’s completed wet-lab runs with documented conditions and results.</p></aside>
+        <h3>Experimental holdouts and solver benchmarks</h3>${table(s.header,s.rows)}
+      </section>
     </div></article>`;
 }
 const views = {cover,shift,workflow,crowdUses,crowdValidation,bioPurification,bioFiltration,productUses,productValidation,technicalScorecard,case:caseStudy};
