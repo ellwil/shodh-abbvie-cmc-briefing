@@ -277,7 +277,7 @@ const slides = [
   },
   {
     id:'chromatography',nav:'6A · Bio chromatography & skid scale-up',type:'bioPurification',
-    tag:'PRODUCT 01 · LUCAN-BIO',
+    tag:'PRODUCT 02 · LUCAN-BIO',
     title:'End-to-End Downstream Scale-Up From Minimal Bench Runs',
     sub:'From a 3D resin screen to skid-aware fraction cuts.',
     uses:[
@@ -288,60 +288,44 @@ const slides = [
     ]
   },
   {
-    id:'filtration-ufdf',nav:'6B · Bio virus filtration & UF/DF',type:'bioFiltration',
-    tag:'PRODUCT 01 · LUCAN-BIO',
-    title:'Right-Size $100K Virus Filters & Control 20 → 200 mg/mL UF/DF Drift',
-    sub:'Size the virus filter from flow decay and plan concentration around back-pressure and pH.',
+    id:'filtration-ufdf',nav:'6B · Bio filtration & freeze-drying',type:'bioFiltration',
+    tag:'PRODUCT 02 · LUCAN-BIO VALIDATION',
+    title:'Right-Size $100K Virus Filters & Shorten Freeze-Drying Cycles',
+    sub:'Bench-scale flow decay informs filter sizing. Vial temperature informs the drying schedule.',
     header:['Downstream task','Shodh LUCAN-Bio','Current industry practice'],
     rows:[
       ['80-mAb blind resin screen','HAC +0.62 · SMAC +0.59 · HIC +0.58','Blind 96-well RoboColumn screening'],
       ['5-isoform IgG1 CEX scale-up','Within 2.6% on a blind elution gradient','6–12+ GoSilico or design-of-experiment runs'],
       ['118× overloaded scale-up','99.4% purity and recovery from two pulses','98.5% purity, below the 99% spec'],
       ['20 nm virus filtration','Viresolve error 6.7%–9.8% · Planova 0.7%','Example: 2× sizing margin adds $35K per batch'],
+      ['6R freezing and drying','+61 s freeze-end error · 32.5 h modeled drying','+621 s 0D freeze-end error · 52.9 h published cycle'],
       ['3D skid piping and UF/DF','Within 0.1%–1.9% of OpenFOAM · 6.7 bar at 550 mg/mL','Separate skid and concentration models']
     ]
   },
   {
-    id:'adc',nav:'ADC · payload & DAR',type:'product',tag:'LUCAN-ADC / CONJUGATES',
-    title:'Bispecifics and antibody–drug conjugates',sub:'Relative-viscosity modeling across five discrete drug loadings.',
-    left:'adc',
-    header:['Validation / benchmark','LUCAN-ADC','Sequence-only ML'],
-    rows:[
-      ['HIC example · DAR 0–8','3.1% NRMSE · 0.22 min MAE|DAR 8 viscosity −42% with L-Arg','No explicit payload physics'],
-      ['Linker chemistry (DAR 0–8)','MMAE +40% at DAR 8|DXd +5% over the sweep|MMAE τᵦ: 17.2 ns to 10.2 ns with L-Arg','Omits linker chemistry'],
-      ['Multi-format zero-shot order','Xolair 5.10 · Hemlibra 4.67|Keytruda 4.46 · Enbrel 3.82|Actemra 3.43 · Humira 2.85','Coverage varies for bispecifics and Fc fusions'],
-      ['Coupled freeze-drying benchmark','32.5 h vs. 52.9 h (−38.6%)|0.95% modeled moisture','Separate freeze-drying workflow']
-    ],
-    bullets:[['Virtual screening before containment runs','Screens aggregation risk, L-arginine stabilization and HIC cuts.'],['Purification feeds freeze-drying','Passes purified-conjugate properties into LUCAN-Bio.']],
-    notes:'DAR sweep and multi-format scores supplied as repository values for this briefing. Relative viscosity is dimensionless. The HIC inset and first scorecard row use the supplied example data. The separately reported drying benchmark is modeled.'
+    id:'adc',nav:'ADC · use cases',type:'productUses',tag:'PRODUCT 03 · LUCAN-ADC',
+    title:'De-Risk High-DAR (DAR 8) Payloads & HIC Purification Before Containment Runs',
+    sub:'Three uses from linker-payload selection through conjugate purification and freeze-drying.',
+    left:'adcSweep',heading:'What LUCAN-ADC does',
+    uses:[
+      ['Payload-linker clumping triage (DAR 0 → 8)','Compare how hydrophobic MMAE and hydrophilic DXd payloads affect clustering and relative viscosity at 150 mg/mL before cytotoxic containment runs.'],
+      ['Conjugate formulation rescue','Screen pH and excipients such as L-arginine and sucrose for lower clustering, with linker cleavage and deconjugation as stability constraints.'],
+      ['DAR-resolved HIC and freeze-drying handoff','Predict fraction cuts for DAR 0, 2, 4, 6 and 8. Pass purified pool properties into the lyophilization model to assess cake-collapse risk.']
+    ]
   },
   {
-    id:'filter-lyo',nav:'Bio · filtration & freeze-drying',type:'product',tag:'LUCAN-BIO / FILTRATION & FREEZE-DRYING',
-    title:'Filter sizing and freeze-drying across a tray',sub:'Viresolve Pro flux decay and measured 6R water-vial freezing temperatures.',
-    left:'lyo',
-    header:['Validation / benchmark','LUCAN-Bio','Comparator'],
+    id:'adc-validation',nav:'ADC · HIC validation',type:'productValidation',tag:'PRODUCT 03 · LUCAN-ADC VALIDATION',
+    title:'Separates MMAE vs. DXd Physics—And Resolves Discrete DAR Peaks on HIC',
+    sub:'Five conjugate loadings, with a modeled collection window for DAR 4.',
+    left:'adcHic',heading:'Conjugate & multi-format benchmarks',
+    header:['Conjugate / modality task','Shodh LUCAN-ADC','Sequence-only ML'],
     rows:[
-      ['Filter and 24-vial tray example','7.9% V₇₅ error · 1.3 K tray RMSE|46.0 h to 32.8 h (−29%)|0 collapsed vials · 0.82% moisture','Physical validation example'],
-      ['Blind 20 nm virus filtration','Viresolve 6.7%–9.8% (3/3 <10%)|Planova 20N 0.66% · Pegasus 7.45%','V₇₅ throughput benchmark'],
-      ['6R freezing & 3M-LYO drying','−56% water / −25% mannitol error|32.5 h vs. 52.9 h (−38.6%)','0D freezing comparator|Published drying cycle'],
-      ['High-conc UF/DF & 3D skids','Π(c) to 6.70 bar at 550 g/L|0.10%–1.92% vs. blind OpenFOAM','OpenFOAM skid benchmark']
+      ['DAR 0–8 linker chemistry (20 cells)','MMAE +40% vs. DXd +5%','No payload input in the sequence-only comparator'],
+      ['DAR 8 excipient rescue','+150 mM L-arginine cut cluster bond lifetime by 41%','No buffer or excipient inputs'],
+      ['Multi-format clinical ranking','Xolair → Hemlibra (bispecific) → Enbrel → Humira','VH/VL-only comparator lacks Fc-fusion support'],
+      ['Coupled ADC freeze-drying','32.5 h vs. 52.9 h (−39%) · 0.95% modeled moisture','Separate freeze-drying workflow']
     ],
-    bullets:[['6R water freezing error','1.89 K RMSE for Shodh 1D vs. 4.29 K for 0D LyoPRONTO.'],['Model timing','The 1D model estimates freeze-end within 61 s. LyoPRONTO lags by 621 s.']],
-    notes:'The flux coordinates and first scorecard row use supplied example data. The freeze plot interpolates the supplied Figure 1 coordinate list, including both temperatures at nucleation. The full digitized Figure 1 trajectory was unavailable. The modeled drying cycle and the water-vial freezing test are separate comparisons.'
-  },
-  {
-    id:'peptide',nav:'Appendix · GLP-1 peptide',type:'product',tag:'APPENDIX / LUCAN-PEPTIDE',
-    title:'GLP-1 purification and oral delivery',sub:'Preparative RP-HPLC and SNAC-enabled gastric tablet erosion.',
-    kpis:[['99.3%','Preparative purity'],['−31%','Acetonitrile per gram'],['f₂ = 61','USP II dissolution']],left:'peptide',
-    header:['Validation / benchmark','LUCAN-Peptide','Comparator'],
-    rows:[
-      ['Shodh physical lab','99.3% preparative purity|−31% acetonitrile per gram|USP II f₂ = 61 (≥50)','Standard scouting gradient'],
-      ['Human gastric erosion','84.7 vs 85.0 min (50 mL)|68.2 vs 57.0 min (240 mL)','1D fixed-pH baseline'],
-      ['Gastric micro-pH','1.04 pH units RMSE','4.74 pH units RMSE'],
-      ['Overloaded prep RP-HPLC','10.6% Katti blind error|10%–43% less acetonitrile','Unbuffered cut|<99% purity']
-    ],
-    bullets:[['Purification solvent use','Models overloaded peaks to evaluate purity and acetonitrile use.'],['SNAC microenvironment','Models pH near the tablet and pepsin exposure during gastric erosion.']],
-    notes:'Physical results supplied by Shodh. The f₂ ≥50 criterion concerns in vitro profile similarity under applicable conditions. The separate chart compares modeled and clinical gastric erosion endpoints. <a href="https://www.fda.gov/media/70949/download">FDA dissolution guidance</a> · <a href="https://doi.org/10.1002/cpdd.938">Bækdal et al., 2021</a>.'
+    notes:'DAR and multi-format rankings are supplied repository benchmarks. The HIC profile illustrates peak order and a representative cut. The drying cycle is a separate modeled benchmark.'
   },
   {
     id:'case-a',nav:'Case A · Atezolizumab IgG4P rescue',type:'case',tag:'WORKFLOW CASE STUDY 01 · LUCAN-CROWD',
@@ -401,6 +385,44 @@ const slides = [
     right:'Cycle time and product quality',plot:'cycle',
     rows:[['Primary + secondary drying','52.9 h benchmark','32.5 h'],['Commercial SOP','96 h','32.5 h scenario'],['Freeze-end timing error','+621 s','+61 s'],['Vial-base collapse margin','0.26 K above limit','≥2.1 K below limit'],['Final moisture','<1% target','0.95% modeled']],
     note:'Separate 6R benchmark and capacity scenario. The chart shows reported cycle endpoints. Time-series vial temperatures were unavailable.'
+  },
+  {
+    id:'filter-lyo',nav:'Appendix · Bio benchmark details',type:'technicalScorecard',tag:'TECHNICAL APPENDIX · LUCAN-BIO',
+    title:'Filter sizing and freeze-drying across a tray',sub:'Supporting benchmarks for filtration, vial freezing and drying.',
+    header:['Validation / benchmark','LUCAN-Bio','Comparator'],
+    rows:[
+      ['Filter and 24-vial tray example','7.9% V₇₅ error · 1.3 K tray RMSE|46.0 h to 32.8 h (−29%)|0 collapsed vials · 0.82% moisture','Physical validation example'],
+      ['Blind 20 nm virus filtration','Viresolve 6.7%–9.8% (3/3 <10%)|Planova 20N 0.66% · Pegasus 7.45%','V₇₅ throughput benchmark'],
+      ['6R freezing & 3M-LYO drying','−56% water / −25% mannitol error|32.5 h vs. 52.9 h (−38.6%)','0D freezing comparator|Published drying cycle'],
+      ['High-conc UF/DF & 3D skids','Π(c) to 6.70 bar at 550 g/L|0.10%–1.92% vs. blind OpenFOAM','OpenFOAM skid benchmark']
+    ],
+    bullets:[['6R water freezing error','1.89 K RMSE for Shodh 1D vs. 4.29 K for 0D LyoPRONTO.'],['Model timing','The 1D model estimates freeze-end within 61 s. LyoPRONTO lags by 621 s.']],
+    notes:'The first scorecard row contains supplied example results. The modeled drying cycle and the water-vial freezing test are separate comparisons.'
+  },
+  {
+    id:'peptide',nav:'Appendix · Peptide use cases',type:'productUses',tag:'PRODUCT 04 · LUCAN-PEPTIDE',
+    title:'Cut Preparative Acetonitrile Waste Up to 43% & Shield Oral Peptides in the Stomach',
+    sub:'End-to-end physics for acylated GLP-1 purification, fibrillation and oral tablet delivery.',
+    left:'peptidePrep',heading:'What LUCAN-Peptide does',
+    uses:[
+      ['Two-pulse overloaded prep-HPLC scale-up (118×)','Calibrate with two 4.6 mm analytical pulses and model transfer to a 50 mm preparative column. Evaluate cuts for close-eluting impurities at >99% purity.'],
+      ['Acetonitrile and solvent cost','Optimize gradients and fraction cuts to reduce acetonitrile per gram of recovered peptide.'],
+      ['Oral SNAC microenvironment and C18 stability','Model acylated-peptide self-assembly across pH and how the local pH near an oral semaglutide tablet reduces pepsin exposure.']
+    ]
+  },
+  {
+    id:'peptide-validation',nav:'Appendix · Peptide validation',type:'productValidation',tag:'PRODUCT 04 · LUCAN-PEPTIDE VALIDATION',
+    title:'Predicts Blind Human Stomach Tablet Erosion From Just 8 Buffer Points',
+    sub:'Calibrated on eight lab points at pH 6.8. Tested against clinical erosion endpoints at two water volumes.',
+    left:'peptideErosion',heading:'Peptide & oral delivery benchmarks',
+    header:['GLP-1 / peptide task','Shodh LUCAN-Peptide','Baseline / standard'],
+    rows:[
+      ['Human stomach erosion (clinical holdout)','84.7 vs. 85.0 min (50 mL) · 68.2 vs. 57.0 min (240 mL)','1D fixed-pH baseline · 10 min without buffering'],
+      ['Gastric micro-pH and dissolution','4.5× lower pH error · dissolution similarity f₂ = 54 and 81','Fixed-pH dissolution model'],
+      ['118× overloaded RP-HPLC scale-up','99.4% purity and 99.4% recovery from two pulses','98.5% purity with the unbuffered cut'],
+      ['Acetonitrile solvent reduction','−10.1% octreotide isotherm · −42.9% trace control','Standard linear scouting gradient']
+    ],
+    notes:'The curves are profiles anchored to supplied model endpoints. The dots and confidence intervals are published human group estimates. In vitro f₂ scores are reported separately. <a href="https://doi.org/10.1002/cpdd.938">Bækdal et al., 2021</a>.'
   }
 ];
 
@@ -420,15 +442,6 @@ function barRows(rows, max) {
 }
 function barFigure(title,rows,max,note='') {
   return `<figure class="figure"><figcaption>${e(title)}</figcaption>${barRows(rows,max)}${note?`<p class="figure-note">${e(note)}</p>`:''}</figure>`;
-}
-function peptideFigure() {
-  return `<p class="figure-note">USP II f₂ = 61 exceeds the ≥50 similarity threshold.</p>
-     <figure class="figure"><figcaption>Complete gastric erosion (min)</figcaption>
-     <div class="legend"><span style="--key:#007865">LUCAN prediction</span><span style="--key:#163d48">Observed clinical endpoint</span></div>
-     <div class="paired">
-       <div class="pair"><small>50 mL water</small>${barRows([['Predicted',84.7,'',true],['Observed','85.0','',false]],100)}</div>
-       <div class="pair"><small>240 mL water</small>${barRows([['Predicted',68.2,'',true],['Observed','57.0','',false]],100)}</div>
-     </div><p class="figure-note"><a href="https://doi.org/10.1002/cpdd.938">Bækdal et al., 2021</a></p></figure>`;
 }
 const chartColors={navy:'#244759',teal:'#007765',red:'#a64542',amber:'#9a5b15'};
 const benchmarkDeck='https://docs.google.com/presentation/d/1lmh5CQ4ULIcqQ6MyUSZeTqzv8RQle74u4nkIHM_Cvg4/edit';
@@ -460,7 +473,7 @@ function smoothPath(points) {
 
 function xyChart({
   title, description, xDomain, yDomain, xTicks, yTicks, xLabel, yLabel,
-  data, height=288, guides=[], windows=[], bands=[], arrows=[], labels=[], rightAxis, legend=true, caption='', origin=''
+  data, height=288, guides=[], windows=[], bands=[], arrows=[], labels=[], intervals=[], rightAxis, legend=true, caption='', origin=''
 }) {
   const width=626;
   const bounds={left:62,right:rightAxis?565:597,top:16,bottom:height-51};
@@ -507,6 +520,10 @@ function xyChart({
     return `<path class="xy-callout-mask" d="${d}"/><path class="xy-callout" d="${d}" stroke="${a.color??chartColors.teal}"/>`;
   }).join('');
   const annotations=labels.map(label=>`<text class="${label.kind==='peak'?'xy-peak-id':'xy-annotation'}" x="${p(x(label.x))}" y="${p(y(label.y))}" text-anchor="${label.anchor??'middle'}" fill="${label.color??'#115b52'}">${e(label.text)}</text>`).join('');
+  const confidence=intervals.map(({low,high,mean,level,label,color})=>{
+    const yy=y(level), x1=x(low), x2=x(high);
+    return `<g><title>${e(label)}</title><path d="M${p(x1)},${p(yy)}H${p(x2)} M${p(x1)},${p(yy-4)}v8 M${p(x2)},${p(yy-4)}v8" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="${p(x(mean))}" cy="${p(yy)}" r="4.2" fill="${color}" stroke="white" stroke-width="1.2"/></g>`;
+  }).join('');
   const filledPeaks=data.filter(s=>s.fillUnder).map(s=>{
     const points=s.points.map(([a,b])=>`${p(x(a))},${p(y(b))}`).join(' ');
     const left=p(x(s.points[0][0])),right=p(x(s.points.at(-1)[0]));
@@ -540,7 +557,7 @@ function xyChart({
     <svg role="img" aria-label="${e(description)}" class="xy-chart" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
       ${bandFields}${shaded}${horizontalGrid}${filledPeaks}${reference}
       <path class="xy-axis" d="M${bounds.left},${bounds.top}V${bounds.bottom}H${bounds.right}"/>
-      ${tickLabels}${secondaryAxis}${series}${callouts}${annotations}
+      ${tickLabels}${secondaryAxis}${series}${confidence}${callouts}${annotations}
       <text class="xy-label" x="${(bounds.left+bounds.right)/2}" y="${height-5}" text-anchor="middle">${e(xLabel)}</text>
       <text class="xy-label" x="16" y="${(bounds.top+bounds.bottom)/2}" transform="rotate(-90 16 ${(bounds.top+bounds.bottom)/2})" text-anchor="middle">${e(yLabel)}</text>
     </svg>${caption?`<p class="xy-caption">${e(caption)}</p>`:''}</figure>`;
@@ -628,13 +645,17 @@ function tffDonnanPlot() {
   });
 }
 
-function adcPlot() {
-  const sweep=xyChart({
-    title:'Conjugate loading sweep at 150 mg/mL',
+function adcSweepPlot() {
+  return xyChart({
+    title:'Linker–payload viscosity across DAR 0–8 at 150 mg/mL',
     description:'MMAE rises from 1.86 to 2.61. DXd ends at 1.96. At DAR 8 the L-arginine result is 2.28, with a 41 percent reduction in bond lifetime.',
     xDomain:[-.15,8.65],yDomain:[1.72,2.84],xTicks:[0,2,4,6,8],
     yTicks:[[1.8,'1.8'],[2,'2.0'],[2.2,'2.2'],[2.4,'2.4'],[2.6,'2.6'],[2.8,'2.8']],
-    xLabel:'Drug-to-antibody ratio (DAR)',yLabel:'Relative viscosity ηᵣₑₗ',height:203,
+    xLabel:'Drug-to-antibody ratio (DAR)',yLabel:'Relative viscosity ηᵣₑₗ',height:300,
+    bands:[
+      {low:2.50,high:2.84,fill:'#faedef',ink:'#90474c',label:'Higher relative viscosity'},
+      {low:1.72,high:2.16,fill:'#e4f3ed',ink:'#226756',label:'Lower relative viscosity'}
+    ],
     data:[
       {label:'MMAE',color:chartColors.red,smooth:true,points:[[0,1.86],[2,2.12],[4,2.13],[6,2.19],[8,2.61]]},
       {label:'DXd / Enhertu',color:chartColors.teal,smooth:true,open:true,points:[[0,1.86],[2,1.90],[4,2.07],[6,2.12],[8,1.96]]}
@@ -644,21 +665,30 @@ function adcPlot() {
       {x:7.75,y:2.64,text:'+150 mM L-arginine',anchor:'end'},
       {x:7.75,y:2.49,text:'2.61 → 2.28 · τᵦ −41%',anchor:'end'}
     ],
-    caption:'Receipt 13cf1969 values as supplied. The arrow shows the DAR 8 comparison.'
+    caption:'MMAE rises 40% across the DAR sweep. DXd ends 5% above baseline. Shading shows relative viscosity within this comparison.'
   });
-  const retention=[[0,5.8,5.7],[2,8.4,8.6],[4,11.3,11.1],[6,14.1,14.4],[8,16.8,16.5]];
-  const makeTrace=i=>sampledProfile(4.7,18.1,401,x=>retention.reduce((sum,point)=>sum+gaussian(x,point[i],.16),0));
-  const hic=xyChart({
-    title:'Surrogate HIC elution',
-    description:'Five HIC elution peaks for DAR 0, 2, 4, 6 and 8. Model and example measured retention times set the peak locations.',
-    xDomain:[4.7,18.1],yDomain:[0,1.22],xTicks:[5,8,11,14,17],yTicks:[[0,'0'],[.5,'0.5'],[1,'1.0']],
-    xLabel:'Elution time (min)',yLabel:'Normalized UV',height:174,
-    data:[{label:'Predicted retention',color:chartColors.teal,dash:true,points:makeTrace(1),markers:false},
-          {label:'Measured retention example',color:chartColors.navy,points:makeTrace(2),markers:false}],
-    labels:retention.map(([dar,p,m])=>({x:(p+m)/2,y:1.08,text:`DAR ${dar}`,kind:'peak',color:chartColors.navy})),
-    caption:'Peak shapes are modeled from the supplied example retention times. 0.22 min MAE · 3.1% NRMSE.'
+}
+
+function adcHicPlot() {
+  const peaks=[[0,1.8,62,.18],[2,3.4,83,.20],[4,5.2,143,.23],[6,7.0,99,.24],[8,8.7,75,.25]];
+  const signal=sampledProfile(0,10,401,x=>3+peaks.reduce((sum,[,center,height,width])=>sum+height*gaussian(x,center,width),0));
+  return xyChart({
+    title:'Multi-DAR HIC elution · Phenyl Sepharose',origin:'Modeled profile',
+    description:'Modeled UV chromatogram showing five DAR peaks. The center collection window targets DAR 4. Shaded exclusion zones cover DAR 0 and DAR 8.',
+    xDomain:[0,10],yDomain:[0,175],xTicks:[0,2,4,6,8,10],yTicks:[0,40,80,120,160],
+    xLabel:'Elution volume (CV)',yLabel:'UV 280 nm (mAU)',height:293,rightAxis:saltScale,
+    windows:[
+      {from:1.18,to:2.42,color:'#dc8896',label:'Exclude unconjugated DAR 0'},
+      {from:4.67,to:5.81,color:'#17a47b',opacity:.20,label:'Collect target DAR 4'},
+      {from:8.07,to:9.43,color:'#dc8896',label:'Exclude high-DAR 8 fraction'}
+    ],
+    data:[
+      {label:'Modeled UV 280 nm',color:chartColors.navy,points:signal,markers:false},
+      {label:'Decreasing salt gradient',color:'#75818d',axis:'right',dash:true,points:[[0,.93],[1,.93],[9,.14],[10,.14]],markers:false}
+    ],
+    labels:peaks.map(([dar,x,height])=>({x,y:height+14,text:`DAR ${dar}`,kind:'peak',color:dar===4?chartColors.teal:chartColors.navy})),
+    caption:'The green window collects DAR 4. Rose windows exclude DAR 0 and DAR 8. CV and UV coordinates are representative.'
   });
-  return `<div class="xy-stack">${sweep}${hic}</div>`;
 }
 
 function bioPurificationPlot() {
@@ -699,38 +729,58 @@ function bioFiltrationSizingPlot() {
   });
 }
 
-function bioUfdfPlot() {
+function peptidePrepPlot() {
+  const target=sampledProfile(2,16,401,t=>96*gaussian(t,8.6,t<8.6?1.78:1.03));
+  const impurity=sampledProfile(2,16,401,t=>24*gaussian(t,6.53,.52));
   return xyChart({
-    title:'UF/DF · osmotic back-pressure and pH',
-    description:'Modeled relative osmotic back-pressure rises over 20 to 200 mg/mL. Unadjusted buffer pH increases from 5.5 to 6.0. A pre-adjusted buffer holds pH 5.5.',
-    xDomain:[20,200],yDomain:[0,1.08],xTicks:[20,50,100,150,200],yTicks:[[0,'0'],[.5,'0.5'],[1,'1.0']],
-    xLabel:'Antibody concentration (mg/mL)',yLabel:'Relative pressure',height:192,
-    rightAxis:{domain:[5.35,6.12],label:'pH',ticks:[[5.5,'5.5'],[5.75,'5.75'],[6,'6.0']]},
-    data:[
-      {label:'Osmotic back-pressure',color:chartColors.navy,points:sampledProfile(20,200,201,c=>.05+.95*((c-20)/180)**2.2),markers:false},
-      {label:'Unadjusted pH',color:chartColors.red,axis:'right',dash:true,points:sampledProfile(20,200,201,c=>5.5+.5*((c-20)/180)**1.6),markers:false},
-      {label:'Pre-adjusted pH',color:chartColors.teal,axis:'right',points:[[20,5.5],[200,5.5]],markers:false}
+    title:'118× overloaded prep RP-HPLC · 4.6 mm → 50 mm',origin:'Modeled profile',
+    description:'An asymmetric peptide peak overlaps the red deletion impurity. The unbuffered collection cut includes more impurity and the buffered cut starts later.',
+    xDomain:[2,16],yDomain:[0,123],xTicks:[2,4,6,8,10,12,14,16],yTicks:[0,25,50,75,100],
+    xLabel:'Elution time (min)',yLabel:'Relative prep UV signal',height:290,
+    windows:[
+      {from:5.73,to:7.05,color:'#dc8896',opacity:.24,label:'Impurity collected with the unbuffered cut'},
+      {from:7.05,to:11.07,color:'#17a47b',opacity:.20,label:'LUCAN buffered fraction cut'}
     ],
-    caption:'Modeled relative pressure across the concentration range. Absolute pressure benchmark: 6.7 bar at 550 mg/mL.'
+    data:[
+      {label:'Total UV profile',color:chartColors.navy,points:target.map(([t,uv],i)=>[t,3+uv+impurity[i][1]]),markers:false},
+      {label:'Deletion impurity',color:chartColors.red,points:impurity,fillUnder:true,markers:false}
+    ],
+    labels:[
+      {x:6.55,y:110,text:'98.5%',kind:'peak',color:chartColors.red},
+      {x:9.06,y:110,text:'99.4% benchmark',kind:'peak'}
+    ],
+    caption:'Benchmark cut: 98.5% unbuffered versus 99.4% purity and recovery with LUCAN. The 10%–43% acetonitrile savings come from separate benchmarks.'
   });
 }
 
-function filtrationPlots() {
-  const fluxRows=viresolveExampleRows;
-  const filter=xyChart({
-    title:'Viresolve Pro (20 nm) · flux decay',
-    description:'Normalized flux decays with throughput for six supplied example points. The vertical V75 reference line is at 159.5 liters per square meter.',
-    xDomain:[0,205],yDomain:[0,1.08],xTicks:[0,25,50,100,160,200],yTicks:[[0,'0'],[.25,'0.25'],[.5,'0.50'],[.75,'0.75'],[1,'1.00']],
-    xLabel:'Throughput (L/m²)',yLabel:'J / J₀',height:186,
-    guides:[{axis:'x',value:159.5,label:'V₇₅ = 159.5 L/m²'}],
+function peptideErosionPlot() {
+  const profile=end=>sampledProfile(0,end,201,t=>100*(1-t/end)**1.65);
+  const water240='#367285';
+  return xyChart({
+    title:'Oral semaglutide + SNAC · human stomach erosion',
+    description:'Endpoint-anchored remaining tablet profiles for 50 and 240 mL water. Clinical means and horizontal 95 percent confidence intervals are drawn below the erosion curves.',
+    xDomain:[0,120],yDomain:[-32,107],xTicks:[0,20,40,60,80,100,120],yTicks:[0,25,50,75,100],
+    xLabel:'Time in stomach (min)',yLabel:'Remaining intact tablet (%)',height:300,
+    guides:[{value:0,label:'Complete erosion'}],
     data:[
-      {label:'LUCAN prediction',color:chartColors.teal,points:project(fluxRows,1)},
-      {label:'Measured example',color:chartColors.navy,points:project(fluxRows,2),connected:false,open:true}
+      {label:'50 mL · 84.7 min predicted',color:chartColors.teal,points:profile(84.7),markers:false},
+      {label:'240 mL · 68.2 min predicted',color:water240,points:profile(68.2),dash:true,markers:false}
     ],
-    caption:'Supplied flow-decay example · 30 psig · 1.5% HMW feed'
+    intervals:[
+      {low:62,high:118,mean:85,level:-12,label:'50 mL clinical mean: 85.0 min (95% CI 62–118)',color:chartColors.teal},
+      {low:41,high:77,mean:57,level:-25,label:'240 mL clinical mean: 57.0 min (95% CI 41–77)',color:water240}
+    ],
+    labels:[
+      {x:59,y:-14,text:'85.0 min',anchor:'end',kind:'peak'},
+      {x:38,y:-27,text:'57.0 min',anchor:'end',kind:'peak',color:water240}
+    ],
+    caption:'Curves are anchored to model endpoints. Dots and whiskers show clinical means and 95% CIs (Bækdal et al., 2021).'
   });
-  const freeze=xyChart({
-    title:'6R vial freezing · 2 mL water',origin:'Interpolated checkpoints',
+}
+
+function bioFreezingPlot() {
+  return xyChart({
+    title:'6R vial freezing · 2 mL water',origin:'Figure 1 checkpoints',
     description:'Temperatures from 0 to 1.5 hours. Shodh 1D tracks measured temperatures. Freeze-end timing errors are 61 and 621 seconds for Shodh 1D and 0D LyoPRONTO, respectively.',
     xDomain:[0,2],yDomain:[-22,22],xTicks:[[0,'0'],[.5,'0.5'],[1,'1.0'],[1.5,'1.5'],[2,'2.0']],
     yTicks:[-20,-10,0,10,20],xLabel:'Time (h)',yLabel:'Temperature (°C)',height:186,
@@ -739,11 +789,10 @@ function filtrationPlots() {
       {label:'Shodh 1D',color:chartColors.teal,smooth:true,open:true,points:[[0,17.5],[.28,-5.2],[.28,-1.5],[.5,-1.9],[.81,-9.4],[.98,-17.2],[1.5,-18.6]],unit:' °C'},
       {label:'0D LyoPRONTO',color:chartColors.amber,smooth:true,dash:true,square:true,points:[[0,17.5],[.28,-4.8],[.28,-1.5],[.5,-1.5],[.81,-1.6],[.98,-10.0],[1.5,-18.5]],unit:' °C'}
     ],
-    caption:'Curves interpolate the supplied Figure 1 checkpoints. RMSE: 1.89 K vs. 4.29 K. Freeze-end: +61 s vs. +621 s.'
+    caption:'Interpolated freezing profiles. Separate modeled lyophilization benchmark: 32.5 h vs. 52.9 h (−39%).'
   });
-  return `<div class="xy-stack">${filter}${freeze}</div>`;
 }
-const scientificFigures={adc:adcPlot,lyo:filtrationPlots};
+const scientificFigures={adcSweep:adcSweepPlot,adcHic:adcHicPlot,peptidePrep:peptidePrepPlot,peptideErosion:peptideErosionPlot};
 
 function caseViscosityCurve() {
   const baseline=49.9;
@@ -815,13 +864,27 @@ const workflow = () => `<article class="slide workflow" aria-labelledby="slide-t
   <p class="section-cap">Early-access performance targets</p>
   ${kpis([['80% fewer','Formulation and buffer trials'],['2 small runs','Column and filter transfer vs. 6–12+ trials'],['14%–39% shorter','Freeze-drying cycles · target zero collapse']])}
 </article>`;
-function product(s) {
-  return `<article class="slide" aria-labelledby="slide-title">${slideHeading(s)}
+function productUses(s) {
+  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
-      <section class="measure"><h3>${s.left==='peptide'?'Peptide lab and clinical comparison':'Blind Prediction vs. Measured Data'}</h3>${s.left==='peptide'?kpis(s.kpis)+peptideFigure():scientificFigures[s.left]()}</section>
-      <section class="score"><h3>Lab and benchmark scorecard</h3>${table(s.header,s.rows)}
-        <ul class="takeaways">${s.bullets.map(([label,c])=>`<li><b>${e(label)}</b>${e(c)}</li>`).join('')}</ul></section>
-    </div>${notes(s.notes+({chrom:' '+benchmarkLink(7)+'.',lyo:' '+benchmarkLink(9)+'.'}[s.left]??''))}</article>`;
+      <section class="measure"><h3>${e(s.heading)}</h3>
+        <ul class="crowd-use-list">${s.uses.map(([label,copy])=>`<li><strong>${e(label)}</strong><p>${e(copy)}</p></li>`).join('')}</ul>
+      </section>
+      <section class="score crowd-map">${scientificFigures[s.left]()}</section>
+    </div></article>`;
+}
+function productValidation(s) {
+  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
+    <div class="evidence-layout">
+      <section class="measure crowd-map">${scientificFigures[s.left]()}</section>
+      <section class="score crowd-validation"><h3>${e(s.heading)}</h3>${table(s.header,s.rows)}</section>
+    </div>${notes(s.notes)}</article>`;
+}
+function technicalScorecard(s) {
+  return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
+    <div class="figure">${table(s.header,s.rows)}
+      <ul class="takeaways">${s.bullets.map(([label,c])=>`<li><b>${e(label)}</b>${e(c)}</li>`).join('')}</ul>
+    </div>${notes(s.notes+' '+benchmarkLink(9)+'.')}</article>`;
 }
 function caseStudy(s) {
   return `<article class="slide case" aria-labelledby="slide-title">${slideHeading(s)}
@@ -879,11 +942,11 @@ function bioPurification(s) {
 function bioFiltration(s) {
   return `<article class="slide crowd-split bio-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
-      <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}${bioUfdfPlot()}</div></section>
+      <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}${bioFreezingPlot()}</div></section>
       <section class="score crowd-validation"><h3>Downstream scorecard</h3>${table(s.header,s.rows)}</section>
     </div></article>`;
 }
-const views = {cover,shift,workflow,crowdUses,crowdValidation,bioPurification,bioFiltration,product,case:caseStudy};
+const views = {cover,shift,workflow,crowdUses,crowdValidation,bioPurification,bioFiltration,productUses,productValidation,technicalScorecard,case:caseStudy};
 const deck = document.querySelector('#deck');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
