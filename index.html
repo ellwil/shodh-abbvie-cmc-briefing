@@ -277,18 +277,19 @@ const slides = [
   },
   {
     id:'chromatography',nav:'6A · Bio chromatography & skid scale-up',type:'bioPurification',
-    tag:'HERO PRODUCT 01 · LUCAN-BIO (PURIFICATION)',
-    title:'Scale Up Multi-Species Purification From Just 2 Small Runs',
+    tag:'PRODUCT 01 · LUCAN-BIO',
+    title:'End-to-End Downstream Scale-Up From Minimal Bench Runs',
     sub:'From a 3D resin screen to skid-aware fraction cuts.',
     uses:[
-      ['Zero-shot 3D resin screen','Rank CEX, HIC and multimodal resin candidates for a new mAb or bispecific from its 3D structure, before running RoboColumns.'],
-      ['Two-run digital twin calibration','Upload two 1 mL UNICORN runs to calibrate in under 60 seconds and resolve monomer, HMW aggregates, acidic variants and basic variants.'],
-      ['3D skid-aware scale-up','Couple the column model to CAD-derived pipe and valve hold-up. Select fraction cuts for the first large-scale run against a >99% purity target.']
+      ["Multi-Species Polishing (CEX / HIC + 3D Skids)","Screen resins from 3D structure, then upload two 1 mL UNICORN runs to resolve monomer, HMW aggregates, and acidic and basic variants. Model pipe and valve hold-up to target >99% purity."],
+      ["20 nm Virus Filtration Sizing (Viresolve / Planova)","Use one 3.4 cm² micro-filter run to calibrate the model. Predict when aggregates will block pores so teams can avoid mid-batch stalls and $35K+ in capsule oversizing."],
+      ["High-Concentration UF/DF Control (20 → 200 mg/mL)","Forecast osmotic back-pressure and pre-adjust the diafiltration buffer to hit the target drug substance pH. The pressure benchmark reached 6.7 bar at 550 mg/mL."],
+      ["Commercial Freeze-Drying (Lyophilization)","Reconstruct 3D tray temperatures from 1–2 probes. Target a 14%–39% reduction in 53–96 h cycles while keeping vial bases below the cake-collapse limit."]
     ]
   },
   {
     id:'filtration-ufdf',nav:'6B · Bio virus filtration & UF/DF',type:'bioFiltration',
-    tag:'HERO PRODUCT 01 · LUCAN-BIO (FILTRATION & UF/DF)',
+    tag:'PRODUCT 01 · LUCAN-BIO',
     title:'Right-Size $100K Virus Filters & Control 20 → 200 mg/mL UF/DF Drift',
     sub:'Size the virus filter from flow decay and plan concentration around back-pressure and pH.',
     header:['Downstream task','Shodh LUCAN-Bio','Current industry practice'],
@@ -671,13 +672,13 @@ function bioPurificationPlot() {
     xLabel:'Elution volume (CV)',yLabel:'UV signal (mAU)',height:300,
     windows:[{from:9.2,to:12.6,color:'#17a47b',opacity:.17,label:'Monomer collection window: 9.2–12.6 CV'}],
     data:[
-      {...navy,label:'Large-scale UNICORN example'},
+      {...navy,label:'Large-scale reference trace'},
       {...emerald,label:'LUCAN prediction · 2 × 1 mL calibration'},
       {label:'Acidic variant',color:chartColors.amber,points:acid,markers:false,fillUnder:true,lineWidth:1.6},
       {label:'HMW aggregates + basic variants',color:chartColors.red,points:tail,markers:false,fillUnder:true,lineWidth:1.6}
     ],
     labels:[{x:10.9,y:727,text:'Monomer cut · 99.4% benchmark',kind:'peak'}],
-    caption:'Profiles fit to supplied checkpoints, with 321 plotted points per trace. The shaded window represents the +6 s cut adjustment in the 99.4% purity benchmark.'
+    caption:'Shaded window shows the +6 s skid-adjusted fraction cut achieving >99% monomer purity.'
   });
 }
 
@@ -693,7 +694,7 @@ function bioFiltrationSizingPlot() {
     guides:[{value:.25,label:'75% decay'},{axis:'x',value:159.5,label:'V₇₅ = 159.5 L/m²'}],
     data:[
       {label:'LUCAN prediction',color:chartColors.teal,points:project(viresolveExampleRows,1),smooth:true,markers:false},
-      {label:'Example lab points',color:chartColors.navy,points:project(viresolveExampleRows,2),connected:false,open:true}
+      {label:'30 psig reference points',color:chartColors.navy,points:project(viresolveExampleRows,2),connected:false,open:true}
     ]
   });
 }
@@ -868,7 +869,7 @@ function crowdValidation(s) {
 function bioPurification(s) {
   return `<article class="slide crowd-split bio-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
-      <section class="measure"><h3>Three steps from resin to fraction cut</h3>
+      <section class="measure"><h3>Core Downstream Applications</h3>
         <ol class="crowd-use-list bio-steps">${s.uses.map(([label,copy],i)=>`<li><span class="bio-step" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><strong>${e(label)}</strong><p>${e(copy)}</p></div></li>`).join('')}</ol>
       </section>
       <section class="score crowd-map">${bioPurificationPlot()}</section>
