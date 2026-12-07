@@ -222,6 +222,10 @@ tbody tr:nth-child(even){background:#f4f8f7}
 .crowd-split .xy-caption{font-size:9pt}
 .prospective-evidence{border:1px solid var(--teal);border-left-width:3px;border-radius:6px;background:var(--wash);padding:10px 12px;margin:0 0 14px;color:var(--teal);font-size:14px;line-height:1.35}
 .prospective-evidence p{margin-top:3px;color:var(--muted);font-size:12px}
+.wet-lab h3{margin:0;font-size:16px}
+.wet-lab .table-wrap{margin-top:8px}
+.wet-lab thead th{background:var(--teal);font-size:12px}
+.wet-lab tbody th,.wet-lab tbody td{background:#f3faf7;font-size:12px;padding:6px 7px}
 .validation-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 16px}
 .validation-panel{min-width:0;border:1px solid var(--edge);border-radius:8px;padding:15px;background:#f8fbf9}
 .validation-panel h3+p{margin-top:9px;color:var(--muted);line-height:1.4}
@@ -310,6 +314,10 @@ const slides = [
     ]},
   {id:'filtration-ufdf',nav:'Bio · evidence',type:'bioFiltration',tag:'PRODUCT 01 · VALIDATION & BENCHMARKS',
     title:'Validated Across Critical Downstream Unit Operations',sub:'',
+    wetLab:[
+      ['50 mL Capto S scale-up','Monomer purity, HMW and yield','Blind 50 mL ÄKTA + SEC-HPLC from 2 × 1 mL runs'],
+      ['24-vial lyo & virus filter','Cycle time, cake collapse and V₇₅','24-probe Schott 6R tray & Viresolve micro-filter']
+    ],
     header:['Unit operation','LUCAN-Bio benchmark','Evidence'],
     rows:[
       ['Resin screen','+0.62 HAC · +0.59 SMAC · +0.58 HIC','Blind 80-mAb holdout (GDPa1)'],
@@ -329,6 +337,7 @@ const slides = [
     ]},
   {id:'crowd-validation',nav:'Crowd · evidence & UF/DF',type:'crowdValidation',tag:'PRODUCT 02 · VALIDATION & UF/DF HANDOFF',
     title:'Outperforms Sequence ML Zero-Shot—And Controls UF/DF pH Drift',sub:'',
+    wetLab:[['Blind formulation rescue','Rescues below 20 cP and 27G glide force','m-VROC viscosity + 27G Instron testing']],
     header:['Validation panel','LUCAN-Crowd','Comparator or ranking'],
     rows:[
       ['Blind FDA IgG1 (n = 15)','0.92 AUC (zero-shot)','0.84 DeepViscosity (trained)'],
@@ -338,6 +347,7 @@ const slides = [
     ]},
   {id:'adc',nav:'ADC · high-DAR conjugates',type:'adcCard',tag:'QUESTION 03 · PRODUCT 03 · LUCAN-ADC',
     title:'De-Risk DAR 8 Linker Clumping & HIC Cuts Before Containment Runs',sub:'',
+    wetLab:[['Surrogate DAR 0–8','HIC accuracy and DAR 8 response to L-arginine','Surrogate HIC + DAR 8 excipient comparison']],
     impact:[['+40% vs. +5%','MMAE vs. DXd at DAR 8'],['−41%','Cluster lifetime with L-Arg'],['32.5 h','Modeled ADC drying cycle']],
     header:['Task','LUCAN-ADC','Sequence-only comparator'],
     rows:[
@@ -404,6 +414,12 @@ function kpis(items) {
 }
 function impactStrip(s) {
   return s.impact?`<div class="product-impact" aria-label="Product impact benchmarks">${kpis(s.impact)}</div>`:'';
+}
+function wetLabSection(s) {
+  return `<section class="prospective-evidence wet-lab" aria-label="Shodh Prospective Wet-Lab">
+    <h3>Shodh Prospective Wet-Lab</h3><p>Final raw CSVs pending.</p>
+    ${table(['Study','Readout','Run setup'],s.wetLab)}
+  </section>`;
 }
 function table(headers, rows, isCase=false) {
   return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th scope="col">${e(x)}</th>`).join('')}</tr></thead><tbody>${
@@ -865,7 +881,7 @@ function adcCard(s) {
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
     <div class="evidence-layout">
       <section class="measure xy-stack">${adcSweepPlot(214)}${adcHicPlot(180)}</section>
-      <section class="score crowd-validation">${impactStrip(s)}<h3>Conjugate benchmarks</h3>${table(s.header,s.rows)}</section>
+      <section class="score crowd-validation">${impactStrip(s)}${wetLabSection(s)}<h3>Conjugate benchmarks</h3>${table(s.header,s.rows)}</section>
     </div>
   </article>`;
 }
@@ -921,7 +937,7 @@ function crowdValidation(s) {
         ${tffDonnanPlot()}
         <p class="crowd-handoff"><b>Downstream purification handoff</b> · Use the selected formulation to anticipate flux loss at the target concentration and pre-adjust the diafiltration buffer to hold pH 5.5.</p>
       </section>
-      <section class="score crowd-validation"><h3>Zero-shot physics benchmarks</h3>${table(s.header,s.rows)}</section>
+      <section class="score crowd-validation">${wetLabSection(s)}<h3>Zero-shot physics benchmarks</h3>${table(s.header,s.rows)}</section>
     </div>
     ${notes('Benchmark results supplied in the briefing. The flux and pH curves illustrate the formulation-to-UF/DF handoff. '+benchmarkLink(5)+'.')}
   </article>`;
@@ -941,6 +957,7 @@ function bioFiltration(s) {
     <div class="evidence-layout">
       <section class="measure crowd-map"><div class="xy-stack">${bioFiltrationSizingPlot()}${bioFreezingPlot()}</div></section>
       <section class="score crowd-validation">
+        ${wetLabSection(s)}
         <h3>Experimental holdouts and solver benchmarks</h3>${table(s.header,s.rows)}
       </section>
     </div></article>`;
@@ -952,7 +969,7 @@ function prospective(s) {
     ['VAL-LYO','24-vial 6R tray drying','Edge and center thermocouple traces, drying endpoint, and cake integrity.']
   ];
   return `<article class="slide crowd-split" aria-labelledby="slide-title">${slideHeading(s)}
-    <div class="custody">${lane('Blind custody','Planned sequence',['01 Minimal calibration','02 Timestamped SHA-256 lock','03 Blind lab execution','04 Unedited raw CSVs'],true)}</div>
+    <div class="custody">${lane('Blind custody','Validation protocol',['01 Minimal calibration','02 Timestamped SHA-256 lock','03 Blind lab execution','04 Unedited raw CSVs'],true)}</div>
     <div class="validation-panels">${assays.map(([label,title,description])=>`<section class="validation-panel"><p class="section-cap">${e(label)}</p><h3>${e(title)}</h3><p>${e(description)}</p></section>`).join('')}</div>
   </article>`;
 }
